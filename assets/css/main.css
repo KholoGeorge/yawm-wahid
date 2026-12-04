@@ -501,8 +501,13 @@ html[data-printfriendly="on"] [data-sky]::after{display:none}
 /* The paragraphs that support the feature get a subtle affordance on
    pointer devices so readers discover it. Touch devices get it too — the
    :where() keeps specificity at zero so it never fights your styles. */
-@media (hover: hover) and (pointer: fine){
-  :where(.story p[lang="ar"]){cursor: help}
+  @media (hover: hover) and (pointer: fine){
+  :where(.story p[lang="ar"]){cursor: pointer}
+  :where(.story p[lang="ar"]):hover{
+    text-decoration: underline dotted var(--gold, #C9A24B);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce){

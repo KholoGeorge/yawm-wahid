@@ -243,12 +243,10 @@
       navigator.serviceWorker.register('/sw.js').catch(function () {});
     });
   }
-
     /* ---------- 12. Tap-a-word glosses (Phase 2) ---------- */
   /* Reads the vocabulary table already in the DOM. Never alters stored
      text: harakat are stripped for comparison only. Never touches the
-     Quranic verse (it lives outside .story). Works with harakat on or
-     off, because it reads textContent fresh at click time. */
+     Quranic verse (it lives outside .story). Works with harakat on or off. */
   (function () {
     var HARAKAT_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
     var WORD_CHAR_RE = /[\u0621-\u064A\u0660-\u0669\u0670\u06D6-\u06ED\u0610-\u061A\u064B-\u065F]/;
@@ -256,19 +254,20 @@
     function strip(s) { return s.replace(HARAKAT_RE, ''); }
     function isWordChar(c) { return WORD_CHAR_RE.test(c); }
 
-    /* Build the lookup from the vocab table that's already rendered. */
+    /* Build lookup from the vocab table already on the page. */
     var lookup = new Map();
     var rows = document.querySelectorAll('.vocab tbody tr');
-    if (!rows.length) return; // no vocab yet — feature silently off
+    if (!rows.length) return;
     rows.forEach(function (r) {
       var td = r.querySelectorAll('td');
       if (td.length < 4) return;
       var ar = td[0].textContent.trim();
-      var tr = td[1].textContent.trim();
-      var en = td[2].textContent.trim();
-      var ex = td[3].textContent.trim();
       if (!ar) return;
-      lookup.set(strip(ar), { ar: ar, tr: tr, en: en, ex: ex });
+      lookup.set(strip(ar), {
+        ar: ar,
+        tr: td[1].textContent.trim(),
+        en: td[2].textContent.trim()
+      });
     });
 
     /* Popover — created once, reused. */
@@ -295,13 +294,12 @@
       popEn.textContent = entry.en;
       pop.hidden = false;
     }
-
     pop.querySelector('.wordpop__close').addEventListener('click', hide);
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !pop.hidden) hide();
     });
 
-    /* Split a paragraph's text into word ranges. */
+    /* Split a paragraph into word ranges (Arabic letters + harakat only). */
     function tokenize(text) {
       var out = [], i = 0;
       while (i < text.length) {
@@ -313,16 +311,16 @@
       return out;
     }
 
-    /* Try: exact word → word + next → prev + word → prev + word + next.
-       This lets multi-word vocab entries (اللَّهُ أَكْبَرُ, يَا رَبِّ)
-       resolve no matter which of their words the reader taps. */
+    /* Resolve a word at an offset: exact word → word+next → prev+word →
+       prev+word+next. Lets multi-word entries like يَا رَبِّ resolve from
+       either of their words. */
     function findByOffset(text, offset) {
       var toks = tokenize(text);
       if (!toks.length) return null;
 
       var idx = -1;
       for (var i = 0; i < toks.length; i++) {
-        if (offset >= toks[i].start && offset <= toks[i].end) { idx = i; break; }
+        if (offset >= toks[i].start && offset < toks[i].end) { idx = i; break; }
       }
       if (idx === -1) {
         for (var j = 0; j < toks.length; j++) {
@@ -331,8 +329,7 @@
         if (idx === -1) idx = toks.length - 1;
       }
 
-      var tries = [];
-      tries.push(toks[idx].word);
+      var tries = [toks[idx].word];
       if (idx + 1 < toks.length) tries.push(toks[idx].word + ' ' + toks[idx + 1].word);
       if (idx - 1 >= 0) tries.push(toks[idx - 1].word + ' ' + toks[idx].word);
       if (idx - 1 >= 0 && idx + 1 < toks.length) {
@@ -345,37 +342,80 @@
       return null;
     }
 
+    /* Walk down/up to the nearest text node so a click on padding or an
+       inline element never loses us. */
+    function nearestTextNode(node, offset) {
+      if (!node) return null;
+      if (node.nodeType === 3) return { node: node, offset: offset || 0 };
+      var children = node.childNodes;
+      if (!children || !children.length) return null;
+      var start = Math.min(offset || 0, children.length - 1);
+      for (var i = start; i < children.length; i++) {
+        var t = nearestTextNode(children[i], 0);
+        if (t) return t;
+      }
+      for (var j = start - 1; j >= 0; j--) {
+        var t2 = nearestTextNode(children[j], 0);
+        if (t2) return t2;
+      }
+      return null;
+    }
+
+    /* Resolve the word at viewport coordinates inside paragraph p.
+       Robust across Firefox (caretPositionFromPoint), Blink/WebKit
+       (caretRangeFromPoint), and the “fell on the element, not the text”
+       edge case that was blocking the previous version. */
+    function wordAtPoint(p, x, y) {
+      var node = null, offset = 0;
+
+      if (document.caretPositionFromPoint) {
+        try {
+          var pos = document.caretPositionFromPoint(x, y);
+          if (pos && pos.offsetNode) {
+            node = pos.offsetNode;
+            offset = pos.offset || 0;
+          }
+        } catch (e) {}
+      }
+      if (!node && document.caretRangeFromPoint) {
+        try {
+          var r = document.caretRangeFromPoint(x, y);
+          if (r) {
+            node = r.startContainer;
+            offset = r.startOffset || 0;
+          }
+        } catch (e) {}
+      }
+      if (!node) return null;
+
+      var t = nearestTextNode(node, offset);
+      if (!t) return null;
+      if (!t.node.parentElement ||
+          !t.node.parentElement.closest('.story p[lang="ar"]')) return null;
+
+      return findByOffset(t.node.textContent, t.offset);
+    }
+
     document.addEventListener('click', function (e) {
       if (pop.contains(e.target)) return;
-      if (!e.target.closest) return;
+      if (!e.target || !e.target.closest) return;
 
       var p = e.target.closest('.story p[lang="ar"]');
       if (!p) { hide(); return; }
 
-      /* Don't hijack a drag-selection — the reader is copying text. */
+      /* If the reader has dragged a multi-character selection, treat
+         the click as “interacting with text,” not as a tap. */
       var sel = window.getSelection();
-      if (sel && sel.toString && sel.toString().length > 0) return;
+      if (sel && !sel.isCollapsed && sel.toString().trim().length > 1) return;
 
       var x = e.clientX, y = e.clientY;
-      if (!x && !y) return; /* keyboard-triggered click: no coords */
-
-      var range = null;
-      if (document.caretPositionFromPoint) {
-        var pos = document.caretPositionFromPoint(x, y);
-        if (pos) {
-          range = document.createRange();
-          range.setStart(pos.offsetNode, pos.offset);
-          range.collapse(true);
-        }
-      } else if (document.caretRangeFromPoint) {
-        range = document.caretRangeFromPoint(x, y);
+      if (typeof x !== 'number' || typeof y !== 'number' || isNaN(x) || isNaN(y)) {
+        var r = p.getBoundingClientRect();
+        x = r.left + r.width / 2;
+        y = r.top + r.height / 2;
       }
-      if (!range) { hide(); return; }
 
-      var node = range.startContainer;
-      if (node.nodeType !== 3) { hide(); return; } /* must be a text node */
-
-      var entry = findByOffset(node.textContent, range.startOffset);
+      var entry = wordAtPoint(p, x, y);
       if (!entry) { hide(); return; }
       show(entry);
     });
