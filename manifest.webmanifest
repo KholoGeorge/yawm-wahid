@@ -1,0 +1,18 @@
+{
+  "name": "Yawm Wahid — One Day",
+  "short_name": "Yawm Wahid",
+  "description": "An Arabic reader that is also a heart-softener.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1530",
+  "theme_color": "#0B1530",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,246 @@
+/* Yawm Wahid — progressive enhancements only.
+   Everything below degrades gracefully: with JS off the book still reads. */
+(function () {
+  'use strict';
+
+  var html = document.documentElement;
+  html.classList.remove('no-js');
+  html.classList.add('js');
+
+  /* ---------- tiny safe storage ---------- */
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  /* ---------- 1. The page follows the day ---------- */
+  var skies = Array.prototype.slice.call(document.querySelectorAll('[data-sky]'));
+  if (skies.length) {
+    html.dataset.sky = skies[0].dataset.sky;
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) html.dataset.sky = e.target.dataset.sky;
+        });
+      }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+      skies.forEach(function (s) { io.observe(s); });
+    }
+  }
+
+  /* ---------- 2. Version switch (A / B) ---------- */
+  var vBtns = Array.prototype.slice.call(document.querySelectorAll('[data-version-btn]'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.timeline a'));
+
+  function setVersion(v, updateHash) {
+    html.dataset.version = v;
+    vBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.versionBtn === v));
+    });
+    dots.forEach(function (a) {
+      a.setAttribute('href', '#' + v + '-' + a.dataset.section);
+    });
+    if (updateHash) {
+      history.replaceState(null, '', v === 'b' ? '#version-b' : '#version-a');
+    }
+  }
+  if (vBtns.length) {
+    vBtns.forEach(function (b) {
+      b.addEventListener('click', function () { setVersion(b.dataset.versionBtn, true); });
+    });
+    setVersion(location.hash === '#version-b' ? 'b' : 'a', false);
+    window.addEventListener('hashchange', function () {
+      if (location.hash === '#version-b') setVersion('b', false);
+      if (location.hash === '#version-a') setVersion('a', false);
+    });
+  }
+
+  /* ---------- 3. Tashkeel toggle (display only — never stored) ---------- */
+  var HARAKAT = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+  var arTexts = Array.prototype.slice
+    .call(document.querySelectorAll('.story [lang="ar"]'))
+    .filter(function (n) { return !n.closest('.quran') && n.childElementCount === 0; });
+  var originals = new Map();
+  arTexts.forEach(function (n) { originals.set(n, n.textContent); });
+
+  function applyTashkeel(on) {
+    arTexts.forEach(function (n) {
+      var src = originals.get(n);
+      n.textContent = on ? src : src.replace(HARAKAT, '');
+    });
+  }
+  var tBtn = document.getElementById('tashkeel-btn');
+  if (tBtn && arTexts.length) {
+    var tOn = store.get('yw.tashkeel', true);
+    applyTashkeel(tOn);
+    var paintT = function () {
+      tBtn.setAttribute('aria-pressed', String(tOn));
+      tBtn.innerHTML = 'Harakat <span>' + (tOn ? 'on' : 'off') + '</span>';
+    };
+    paintT();
+    tBtn.addEventListener('click', function () {
+      tOn = !tOn;
+      store.set('yw.tashkeel', tOn);
+      applyTashkeel(tOn);
+      paintT();
+    });
+  }
+
+  /* ---------- 4. Theme ---------- */
+  var themeBtn = document.getElementById('theme-btn');
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  var savedTheme = store.get('yw.theme', null);
+
+  function applyTheme(t) {
+    html.dataset.theme = t;
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', String(t === 'dark'));
+      themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark';
+    }
+  }
+  applyTheme(savedTheme || (mq.matches ? 'dark' : 'light'));
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = html.dataset.theme === 'dark' ? 'light' : 'dark';
+      store.set('yw.theme', next);
+      applyTheme(next);
+    });
+  }
+  if (mq.addEventListener && !savedTheme) {
+    mq.addEventListener('change', function (e) {
+      if (!store.get('yw.theme', null)) applyTheme(e.matches ? 'dark' : 'light');
+    });
+  }
+
+  /* ---------- 5. Font size ---------- */
+  var SIZES = ['20px', '22px', '24px', '27px', '30px'];
+  var fsIndex = Math.min(4, Math.max(0, store.get('yw.font', 2)));
+  function applyFont() { html.style.setProperty('--ar-size', SIZES[fsIndex]); }
+  applyFont();
+  var fInc = document.getElementById('font-inc');
+  var fDec = document.getElementById('font-dec');
+  if (fInc) fInc.addEventListener('click', function () { fsIndex = Math.min(4, fsIndex + 1); store.set('yw.font', fsIndex); applyFont(); });
+  if (fDec) fDec.addEventListener('click', function () { fsIndex = Math.max(0, fsIndex - 1); store.set('yw.font', fsIndex); applyFont(); });
+
+  /* ---------- 6. Progress (localStorage only) ---------- */
+  var PROGRESS_KEY = 'yw.progress.level1';
+  var markBtn = document.getElementById('mark-read');
+  var resetBtn = document.getElementById('reset-progress');
+  var dotsEl = document.querySelectorAll('.progress__dots span');
+  var labelEl = document.getElementById('progress-label');
+
+  function todayKey() {
+    var d = new Date();
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function paintProgress() {
+    var days = store.get(PROGRESS_KEY, []);
+    if (!Array.isArray(days)) days = [];
+    var n = Math.min(days.length, 3);
+    if (labelEl) labelEl.textContent = n + ' of 3 days';
+    dotsEl.forEach(function (d, i) { d.classList.toggle('is-on', i < n); });
+  }
+  paintProgress();
+  if (markBtn) {
+    markBtn.addEventListener('click', function () {
+      var days = store.get(PROGRESS_KEY, []);
+      if (!Array.isArray(days)) days = [];
+      var t = todayKey();
+      if (days.indexOf(t) === -1) { days.push(t); store.set(PROGRESS_KEY, days); }
+      paintProgress();
+    });
+  }
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      store.del(PROGRESS_KEY);
+      paintProgress();
+    });
+  }
+
+  /* ---------- 7. Heart note ---------- */
+  var REFLECT_KEY = 'yw.reflection.level1';
+  var ta = document.getElementById('reflection');
+  if (ta) {
+    ta.value = store.get(REFLECT_KEY, '');
+    var tId = null;
+    ta.addEventListener('input', function () {
+      clearTimeout(tId);
+      tId = setTimeout(function () { store.set(REFLECT_KEY, ta.value); }, 350);
+    });
+    var clearBtn = document.getElementById('reflection-clear');
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+      ta.value = '';
+      store.del(REFLECT_KEY);
+      ta.focus();
+    });
+  }
+
+  /* ---------- 8. Vocabulary search + filter ---------- */
+  var vSearch = document.getElementById('vocab-search');
+  var vSection = document.getElementById('vocab-section');
+  var vCount = document.getElementById('vocab-count');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.vocab tbody tr'));
+
+  function strip(s) { return s.replace(HARAKAT, '').toLowerCase(); }
+
+  function filterVocab() {
+    var q = vSearch ? strip(vSearch.value.trim()) : '';
+    var sec = vSection ? vSection.value : '';
+    var shown = 0;
+    rows.forEach(function (r) {
+      var okQ = !q || strip(r.textContent).indexOf(q) !== -1;
+      var okS = !sec || r.dataset.s === sec;
+      var show = okQ && okS;
+      r.hidden = !show;
+      if (show) shown++;
+    });
+    if (vCount) vCount.textContent = shown + ' of ' + rows.length + ' words';
+  }
+  if (rows.length) {
+    filterVocab();
+    if (vSearch) vSearch.addEventListener('input', filterVocab);
+    if (vSection) vSection.addEventListener('change', filterVocab);
+  }
+
+  /* ---------- 9. Print ---------- */
+  var printBtn = document.getElementById('print-btn');
+  var hint = document.getElementById('print-hint');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () {
+      if (hint) {
+        hint.hidden = false;
+        setTimeout(function () { hint.hidden = true; }, 5000);
+      }
+      setTimeout(function () { window.print(); }, 60);
+    });
+  }
+  var pfBtn = document.getElementById('printfriendly-btn');
+  if (pfBtn) {
+    pfBtn.addEventListener('click', function () {
+      var on = html.dataset.printfriendly === 'on';
+      html.dataset.printfriendly = on ? 'off' : 'on';
+      pfBtn.setAttribute('aria-pressed', String(!on));
+    });
+  }
+
+  /* ---------- 10. Timeline active state ---------- */
+  var stories = Array.prototype.slice.call(document.querySelectorAll('.story'));
+  if (stories.length && 'IntersectionObserver' in window) {
+    var tio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var id = e.target.id.replace(/^[ab]-/, '');
+        dots.forEach(function (d) { d.classList.toggle('is-active', d.dataset.section === id); });
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    stories.forEach(function (s) { tio.observe(s); });
+  }
+
+  /* ---------- 11. Service worker ---------- */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
+})();
