@@ -437,7 +437,7 @@
       if (!entry) { hidePop(); return; }
       showPop(entry);
     });
-  })()
+  })();
 
   /* ---------- 13. Audio player ---------- */
 (function () {
