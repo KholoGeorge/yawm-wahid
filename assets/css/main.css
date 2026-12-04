@@ -501,13 +501,8 @@ html[data-printfriendly="on"] [data-sky]::after{display:none}
 /* The paragraphs that support the feature get a subtle affordance on
    pointer devices so readers discover it. Touch devices get it too — the
    :where() keeps specificity at zero so it never fights your styles. */
-  @media (hover: hover) and (pointer: fine){
+@media (hover: hover) and (pointer: fine){
   :where(.story p[lang="ar"]){cursor: pointer}
-  :where(.story p[lang="ar"]):hover{
-    text-decoration: underline dotted var(--gold, #C9A24B);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 6px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -516,4 +511,54 @@ html[data-printfriendly="on"] [data-sky]::after{display:none}
 
 @media print{
   .wordpop{display: none !important}
+}
+
+/* ---------- 20. One-time tap hint ---------- */
+.wordpop-hint{
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  max-width: calc(100vw - 2rem);
+  padding: .7rem .7rem .7rem 1rem;
+  background: var(--gold, #C9A24B);
+  color: #0B1530;
+  font-family: var(--font-label);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  line-height: 1.3;
+  border-radius: 999px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+  z-index: 140;
+  transition: opacity .3s ease, transform .3s ease;
+}
+.wordpop-hint.is-out{
+  opacity: 0;
+  transform: translate(-50%, 1rem);
+  pointer-events: none;
+}
+.wordpop-hint button{
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0,0,0,.15);
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.wordpop-hint button:hover{ background: rgba(0,0,0,.28) }
+
+@media (prefers-reduced-motion: reduce){
+  .wordpop-hint{ transition: none }
+}
+@media print{
+  .wordpop-hint{ display: none !important }
 }

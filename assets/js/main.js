@@ -270,6 +270,31 @@
       });
     });
 
+    /* One-time hint, dismissible, remembered per browser. */
+    var HINT_KEY = 'yw.wordtap.hint';
+    var hintEl = null;
+    function killHint() {
+      if (!hintEl) return;
+      var h = hintEl;
+      hintEl = null;
+      h.classList.add('is-out');
+      setTimeout(function () { h.remove(); }, 320);
+      try { localStorage.setItem(HINT_KEY, '1'); } catch (e) {}
+    }
+    var hintSeen = false;
+    try { hintSeen = !!localStorage.getItem(HINT_KEY); } catch (e) {}
+    if (!hintSeen && document.querySelector('.story p[lang="ar"]')) {
+      hintEl = document.createElement('div');
+      hintEl.className = 'wordpop-hint';
+      hintEl.setAttribute('role', 'status');
+      hintEl.innerHTML =
+        '<span>Tap or click any Arabic word to see its meaning.</span>' +
+        '<button type="button" aria-label="Dismiss">×</button>';
+      document.body.appendChild(hintEl);
+      hintEl.querySelector('button').addEventListener('click', killHint);
+      setTimeout(killHint, 8000);
+    }
+
     /* Popover — created once, reused. */
     var pop = document.createElement('div');
     pop.className = 'wordpop';
@@ -289,6 +314,7 @@
 
     function hide() { pop.hidden = true; }
     function show(entry) {
+      killHint();
       popAr.textContent = entry.ar;
       popTr.textContent = entry.tr;
       popEn.textContent = entry.en;
@@ -361,10 +387,6 @@
       return null;
     }
 
-    /* Resolve the word at viewport coordinates inside paragraph p.
-       Robust across Firefox (caretPositionFromPoint), Blink/WebKit
-       (caretRangeFromPoint), and the “fell on the element, not the text”
-       edge case that was blocking the previous version. */
     function wordAtPoint(p, x, y) {
       var node = null, offset = 0;
 
@@ -403,8 +425,6 @@
       var p = e.target.closest('.story p[lang="ar"]');
       if (!p) { hide(); return; }
 
-      /* If the reader has dragged a multi-character selection, treat
-         the click as “interacting with text,” not as a tap. */
       var sel = window.getSelection();
       if (sel && !sel.isCollapsed && sel.toString().trim().length > 1) return;
 
