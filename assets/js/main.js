@@ -633,4 +633,123 @@
       if (isNew) checkMilestone();
     });
   })();
+
+  /* ---------- 13. Audio player ---------- */
+(function () {
+  var cfg = window.YW_AUDIO_LEVEL1;
+  if (!cfg || !cfg.files) return;
+
+  var AUDIO = cfg.files, ORDER = cfg.order, FULL = cfg.full;
+  var ICON_PLAY  = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>';
+
+  var audio = new Audio();
+  audio.preload = 'none';
+
+  var mode = null;         // 'section' | 'full' | null
+  var currentKey = null;
+  var loadedSrc = null;
+  var btnByKey = {};
+  var dayBtn = document.getElementById('play-day-btn');
+
+  function fmt(t) {
+    t = Math.max(0, Math.floor(t || 0));
+    var m = Math.floor(t / 60), s = t % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function load(src) {
+    if (loadedSrc === src) return;
+    audio.src = src;
+    loadedSrc = src;
+    try { audio.currentTime = 0; } catch (e) {}
+  }
+  function setBtnState(key, playing) {
+    (btnByKey[key] || []).forEach(function (b) {
+      b.setAttribute('aria-pressed', String(playing));
+      b.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+    });
+  }
+  function idleAll() {
+    Object.keys(btnByKey).forEach(function (k) { setBtnState(k, false); });
+  }
+  function updateDayBtn() {
+    if (!dayBtn) return;
+    var playing = mode === 'full' && !audio.paused;
+    dayBtn.setAttribute('aria-pressed', String(playing));
+    var icon  = dayBtn.querySelector('.play-day-btn__icon');
+    var label = dayBtn.querySelector('.play-day-btn__label');
+    if (icon) icon.textContent = playing ? '❚❚' : '▶';
+    if (label) {
+      if (mode === 'full' && isFinite(audio.duration) && audio.duration > 0) {
+        label.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+      } else {
+        label.textContent = 'Listen';
+      }
+    }
+  }
+  function stopAll() {
+    audio.pause();
+    try { audio.currentTime = 0; } catch (e) {}
+    mode = null; currentKey = null;
+    idleAll(); updateDayBtn();
+  }
+
+  /* Inject per-section buttons. */
+  document.querySelectorAll('.story').forEach(function (story) {
+    var key = story.id.replace(/^[ab]-/, '');
+    if (!AUDIO[key]) return;
+    var head = story.querySelector('.sec-head');
+    if (!head) return;
+    var sub = head.querySelector('.sec-sub');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'play-btn';
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', 'Play audio: ' + (sub ? sub.textContent : key));
+    btn.innerHTML = ICON_PLAY;
+    head.appendChild(btn);
+    (btnByKey[key] = btnByKey[key] || []).push(btn);
+
+    btn.addEventListener('click', function () {
+      if (mode === 'section' && currentKey === key && !audio.paused) {
+        audio.pause(); return;
+      }
+      idleAll();
+      mode = 'section'; currentKey = key;
+      load(AUDIO[key]);
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () {});
+      setBtnState(key, true);
+      updateDayBtn();
+    });
+  });
+
+  audio.addEventListener('pause', function () {
+    if (currentKey) setBtnState(currentKey, false);
+    updateDayBtn();
+  });
+  audio.addEventListener('timeupdate', updateDayBtn);
+
+  audio.addEventListener('ended', function () {
+    if (mode === 'full') { stopAll(); return; }
+    if (currentKey) setBtnState(currentKey, false);
+    mode = null; currentKey = null;
+    updateDayBtn();
+  });
+
+  if (dayBtn) {
+    dayBtn.addEventListener('click', function () {
+      if (mode === 'full' && !audio.paused) { audio.pause(); return; }
+      if (!FULL) return;
+      mode = 'full'; currentKey = null;
+      idleAll();
+      load(FULL);
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () {
+        /* autoplay blocked — button stays idle, user can tap again */
+      });
+      updateDayBtn();
+    });
+  }
+})();
 })();

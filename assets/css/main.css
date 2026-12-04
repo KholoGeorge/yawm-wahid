@@ -847,3 +847,27 @@ html[data-printfriendly="on"] [data-sky]::after{display:none}
   .milestone,
   .wordbook{ display: none !important; }
 }
+
+/* Per-section play button (injected into .sec-head) */
+.story .sec-head { position: relative; padding-right: 3.25rem; }
+.play-btn{
+  position: absolute; top: 0; right: 0;
+  width: 2.25rem; height: 2.25rem; padding: 0;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--rule, #26314F);
+  background: transparent; color: inherit;
+  cursor: pointer;
+}
+.play-btn svg{ width: 13px; height: 13px; display: block; }
+.play-btn:hover{ border-color: var(--gold); color: var(--gold); }
+/* aria-pressed="true" already turns it gold via your existing rule. Good. */
+
+/* Play-all button in the toolbar */
+#play-day-btn{ display: inline-flex; align-items: center; gap: .4rem; }
+#play-day-btn .play-day-btn__icon{ font-size: .65rem; line-height: 1; }
+#play-day-btn .play-day-btn__label{ letter-spacing: .06em; }
+
+@media print{
+  .play-btn, #play-day-btn{ display: none !important; }
+}
