@@ -562,3 +562,29 @@ html[data-printfriendly="on"] [data-sky]::after{display:none}
 @media print{
   .wordpop-hint{ display: none !important }
 }
+
+/* Popover "new" celebration. */
+.wordpop.is-new{
+  animation: wordpop-new .65s ease;
+}
+@keyframes wordpop-new{
+  0%   { box-shadow: 0 0 0 0 rgba(201,162,75,.75), 0 14px 40px rgba(0,0,0,.45); }
+  100% { box-shadow: 0 0 0 14px rgba(201,162,75,0),  0 14px 40px rgba(0,0,0,.45); }
+}
+.wordpop__badge{
+  display: inline-block;
+  margin-left: .15rem;
+  padding: .05rem .4rem;
+  font-family: var(--font-label);
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #0B1530;
+  background: var(--gold, #C9A24B);
+  border-radius: 4px;
+  vertical-align: middle;
+}
+@media (prefers-reduced-motion: reduce){
+  .wordpop.is-new{ animation: none; }
+}
