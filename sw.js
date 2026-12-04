@@ -7,6 +7,8 @@ const PRECACHE = [
   '/level-1/',
   '/level-1/index.html',
   '/assets/css/main.css',
+  '/assets/js/glosses-level-1.js',
+  '/assets/js/audio-level-1.js',
   '/assets/js/main.js',
   '/manifest.webmanifest',
   '/assets/icons/icon.svg',
