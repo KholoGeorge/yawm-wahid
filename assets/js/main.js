@@ -243,4 +243,141 @@
       navigator.serviceWorker.register('/sw.js').catch(function () {});
     });
   }
+
+    /* ---------- 12. Tap-a-word glosses (Phase 2) ---------- */
+  /* Reads the vocabulary table already in the DOM. Never alters stored
+     text: harakat are stripped for comparison only. Never touches the
+     Quranic verse (it lives outside .story). Works with harakat on or
+     off, because it reads textContent fresh at click time. */
+  (function () {
+    var HARAKAT_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+    var WORD_CHAR_RE = /[\u0621-\u064A\u0660-\u0669\u0670\u06D6-\u06ED\u0610-\u061A\u064B-\u065F]/;
+
+    function strip(s) { return s.replace(HARAKAT_RE, ''); }
+    function isWordChar(c) { return WORD_CHAR_RE.test(c); }
+
+    /* Build the lookup from the vocab table that's already rendered. */
+    var lookup = new Map();
+    var rows = document.querySelectorAll('.vocab tbody tr');
+    if (!rows.length) return; // no vocab yet — feature silently off
+    rows.forEach(function (r) {
+      var td = r.querySelectorAll('td');
+      if (td.length < 4) return;
+      var ar = td[0].textContent.trim();
+      var tr = td[1].textContent.trim();
+      var en = td[2].textContent.trim();
+      var ex = td[3].textContent.trim();
+      if (!ar) return;
+      lookup.set(strip(ar), { ar: ar, tr: tr, en: en, ex: ex });
+    });
+
+    /* Popover — created once, reused. */
+    var pop = document.createElement('div');
+    pop.className = 'wordpop';
+    pop.setAttribute('role', 'status');
+    pop.setAttribute('aria-live', 'polite');
+    pop.hidden = true;
+    pop.innerHTML =
+      '<button type="button" class="wordpop__close" aria-label="Close">×</button>' +
+      '<p class="wordpop__ar" lang="ar" dir="rtl"></p>' +
+      '<p class="wordpop__tr"></p>' +
+      '<p class="wordpop__en"></p>';
+    document.body.appendChild(pop);
+
+    var popAr = pop.querySelector('.wordpop__ar');
+    var popTr = pop.querySelector('.wordpop__tr');
+    var popEn = pop.querySelector('.wordpop__en');
+
+    function hide() { pop.hidden = true; }
+    function show(entry) {
+      popAr.textContent = entry.ar;
+      popTr.textContent = entry.tr;
+      popEn.textContent = entry.en;
+      pop.hidden = false;
+    }
+
+    pop.querySelector('.wordpop__close').addEventListener('click', hide);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !pop.hidden) hide();
+    });
+
+    /* Split a paragraph's text into word ranges. */
+    function tokenize(text) {
+      var out = [], i = 0;
+      while (i < text.length) {
+        while (i < text.length && !isWordChar(text[i])) i++;
+        var s = i;
+        while (i < text.length && isWordChar(text[i])) i++;
+        if (i > s) out.push({ start: s, end: i, word: text.slice(s, i) });
+      }
+      return out;
+    }
+
+    /* Try: exact word → word + next → prev + word → prev + word + next.
+       This lets multi-word vocab entries (اللَّهُ أَكْبَرُ, يَا رَبِّ)
+       resolve no matter which of their words the reader taps. */
+    function findByOffset(text, offset) {
+      var toks = tokenize(text);
+      if (!toks.length) return null;
+
+      var idx = -1;
+      for (var i = 0; i < toks.length; i++) {
+        if (offset >= toks[i].start && offset <= toks[i].end) { idx = i; break; }
+      }
+      if (idx === -1) {
+        for (var j = 0; j < toks.length; j++) {
+          if (offset < toks[j].start) { idx = j; break; }
+        }
+        if (idx === -1) idx = toks.length - 1;
+      }
+
+      var tries = [];
+      tries.push(toks[idx].word);
+      if (idx + 1 < toks.length) tries.push(toks[idx].word + ' ' + toks[idx + 1].word);
+      if (idx - 1 >= 0) tries.push(toks[idx - 1].word + ' ' + toks[idx].word);
+      if (idx - 1 >= 0 && idx + 1 < toks.length) {
+        tries.push(toks[idx - 1].word + ' ' + toks[idx].word + ' ' + toks[idx + 1].word);
+      }
+      for (var k = 0; k < tries.length; k++) {
+        var key = strip(tries[k]);
+        if (lookup.has(key)) return lookup.get(key);
+      }
+      return null;
+    }
+
+    document.addEventListener('click', function (e) {
+      if (pop.contains(e.target)) return;
+      if (!e.target.closest) return;
+
+      var p = e.target.closest('.story p[lang="ar"]');
+      if (!p) { hide(); return; }
+
+      /* Don't hijack a drag-selection — the reader is copying text. */
+      var sel = window.getSelection();
+      if (sel && sel.toString && sel.toString().length > 0) return;
+
+      var x = e.clientX, y = e.clientY;
+      if (!x && !y) return; /* keyboard-triggered click: no coords */
+
+      var range = null;
+      if (document.caretPositionFromPoint) {
+        var pos = document.caretPositionFromPoint(x, y);
+        if (pos) {
+          range = document.createRange();
+          range.setStart(pos.offsetNode, pos.offset);
+          range.collapse(true);
+        }
+      } else if (document.caretRangeFromPoint) {
+        range = document.caretRangeFromPoint(x, y);
+      }
+      if (!range) { hide(); return; }
+
+      var node = range.startContainer;
+      if (node.nodeType !== 3) { hide(); return; } /* must be a text node */
+
+      var entry = findByOffset(node.textContent, range.startOffset);
+      if (!entry) { hide(); return; }
+      show(entry);
+    });
+  })();
 })();

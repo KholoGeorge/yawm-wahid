@@ -437,3 +437,78 @@ html[data-printfriendly="on"] [data-sky]::after{display:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 }
+
+/* ---------- 19. Tap-a-word popover ---------- */
+/* The popover is created by JS only; without JS it never exists. */
+.wordpop{
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  width: calc(100vw - 2rem);
+  max-width: 26rem;
+  background: var(--bg, #0B1530);
+  color: var(--fg, #FBF5E6);
+  border: 1px solid var(--gold, #C9A24B);
+  border-radius: 14px;
+  padding: 1rem 1.25rem 1.1rem;
+  box-shadow: 0 14px 40px rgba(0,0,0,.45);
+  z-index: 150;
+}
+.wordpop[hidden]{display:none}
+
+.wordpop__close{
+  position: absolute;
+  top: .35rem;
+  right: .35rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  font-family: var(--font-label);
+  font-size: 1.2rem;
+  line-height: 1;
+  border-radius: 50%;
+  border: 1px solid var(--rule, #26314F);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.wordpop__close:hover{border-color: var(--gold);color: var(--gold)}
+
+.wordpop__ar{
+  font-family: var(--font-ar);
+  font-size: 1.7rem;
+  line-height: 2;
+  margin: 0 0 .25rem;
+  color: var(--gold);
+  padding-right: 2.5rem;
+  unicode-bidi: isolate;
+}
+.wordpop__tr{
+  font-family: var(--font-label);
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  opacity: .75;
+  margin: 0 0 .35rem;
+}
+.wordpop__en{
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+/* The paragraphs that support the feature get a subtle affordance on
+   pointer devices so readers discover it. Touch devices get it too — the
+   :where() keeps specificity at zero so it never fights your styles. */
+@media (hover: hover) and (pointer: fine){
+  :where(.story p[lang="ar"]){cursor: help}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .wordpop{transition: none}
+}
+
+@media print{
+  .wordpop{display: none !important}
+}
