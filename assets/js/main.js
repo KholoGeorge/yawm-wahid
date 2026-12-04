@@ -243,10 +243,12 @@
       navigator.serviceWorker.register('/sw.js').catch(function () {});
     });
   }
+
     /* ---------- 12. Tap-a-word glosses (Phase 2) ---------- */
-  /* Reads the vocabulary table already in the DOM. Never alters stored
-     text: harakat are stripped for comparison only. Never touches the
-     Quranic verse (it lives outside .story). Works with harakat on or off. */
+  /* Reads window.YW_GLOSSES (loaded before this file) for the primary
+     lookup, and falls back to the vocab table already on the page. Never
+     alters stored text: harakat are stripped for comparison only. Never
+     touches the Quranic verse (it lives outside .story). */
   (function () {
     var HARAKAT_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
     var WORD_CHAR_RE = /[\u0621-\u064A\u0660-\u0669\u0670\u06D6-\u06ED\u0610-\u061A\u064B-\u065F]/;
@@ -254,21 +256,29 @@
     function strip(s) { return s.replace(HARAKAT_RE, ''); }
     function isWordChar(c) { return WORD_CHAR_RE.test(c); }
 
-    /* Build lookup from the vocab table already on the page. */
-    var lookup = new Map();
+    /* Fallback: vocab table already in the DOM. */
+    var vocabMap = new Map();
     var rows = document.querySelectorAll('.vocab tbody tr');
-    if (!rows.length) return;
     rows.forEach(function (r) {
       var td = r.querySelectorAll('td');
       if (td.length < 4) return;
       var ar = td[0].textContent.trim();
       if (!ar) return;
-      lookup.set(strip(ar), {
+      vocabMap.set(strip(ar), {
         ar: ar,
         tr: td[1].textContent.trim(),
         en: td[2].textContent.trim()
       });
     });
+
+    function lookupEntry(strippedKey) {
+      var g = window.YW_GLOSSES && window.YW_GLOSSES[strippedKey];
+      if (g) return { ar: g.ar, tr: g.tr, en: g.en };
+      if (vocabMap.has(strippedKey)) return vocabMap.get(strippedKey);
+      return null;
+    }
+
+    if (!vocabMap.size && !window.YW_GLOSSES) return; // nothing to look up
 
     /* One-time hint, dismissible, remembered per browser. */
     var HINT_KEY = 'yw.wordtap.hint';
@@ -325,7 +335,6 @@
       if (e.key === 'Escape' && !pop.hidden) hide();
     });
 
-    /* Split a paragraph into word ranges (Arabic letters + harakat only). */
     function tokenize(text) {
       var out = [], i = 0;
       while (i < text.length) {
@@ -338,8 +347,8 @@
     }
 
     /* Resolve a word at an offset: exact word → word+next → prev+word →
-       prev+word+next. Lets multi-word entries like يَا رَبِّ resolve from
-       either of their words. */
+       prev+word+next. Lets multi-word entries (اللَّهُ أَكْبَرُ, يَا رَبِّ)
+       resolve from any of their words. */
     function findByOffset(text, offset) {
       var toks = tokenize(text);
       if (!toks.length) return null;
@@ -362,14 +371,12 @@
         tries.push(toks[idx - 1].word + ' ' + toks[idx].word + ' ' + toks[idx + 1].word);
       }
       for (var k = 0; k < tries.length; k++) {
-        var key = strip(tries[k]);
-        if (lookup.has(key)) return lookup.get(key);
+        var entry = lookupEntry(strip(tries[k]));
+        if (entry) return entry;
       }
       return null;
     }
 
-    /* Walk down/up to the nearest text node so a click on padding or an
-       inline element never loses us. */
     function nearestTextNode(node, offset) {
       if (!node) return null;
       if (node.nodeType === 3) return { node: node, offset: offset || 0 };
@@ -393,19 +400,13 @@
       if (document.caretPositionFromPoint) {
         try {
           var pos = document.caretPositionFromPoint(x, y);
-          if (pos && pos.offsetNode) {
-            node = pos.offsetNode;
-            offset = pos.offset || 0;
-          }
+          if (pos && pos.offsetNode) { node = pos.offsetNode; offset = pos.offset || 0; }
         } catch (e) {}
       }
       if (!node && document.caretRangeFromPoint) {
         try {
           var r = document.caretRangeFromPoint(x, y);
-          if (r) {
-            node = r.startContainer;
-            offset = r.startOffset || 0;
-          }
+          if (r) { node = r.startContainer; offset = r.startOffset || 0; }
         } catch (e) {}
       }
       if (!node) return null;

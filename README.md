@@ -67,6 +67,33 @@ panel slides up with the headword, transliteration, and English.
 6. Tap inside the Quranic frame in the Ayah section → nothing happens.
 7. Press Escape with the panel open → it closes.
 
+--- 
+
+## Tap-a-word glosses for Level 1
+
+Every Arabic word in the Level 1 story now has a translation when tapped
+or clicked. The translations live in `assets/js/glosses-level-1.js` —
+one entry per unique word form, keyed by the harakat-stripped Arabic so
+that inflected and suffixed forms resolve to their base meaning.
+
+- **`content/level-1.json` is untouched.** The glosses file is separate.
+- **The vocab table is still the fallback.** If a stripped form is not
+  in `glosses-level-1.js`, the popover falls through to `.vocab tbody tr`
+  (same behaviour as before, unchanged).
+- **Multi-word entries work.** Tapping either word of `اللَّهُ أَكْبَرُ`
+  or `يَا رَبِّ` shows the phrase, because the lookup tries word, then
+  word+next, then prev+word, then prev+word+next.
+- **The Quranic verse is out of scope.** The click handler is scoped to
+  `.story p[lang="ar"]`, so the Ayah frame is not tappable.
+
+### Adding Level 2
+
+When you build Level 2, create `assets/js/glosses-level-2.js` with the
+same shape:
+
+```js
+window.YW_GLOSSES = Object.assign(window.YW_GLOSSES || {}, { /* entries */ });
+
 ---
 
 ## 5. Features and where they live
