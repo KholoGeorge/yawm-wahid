@@ -244,11 +244,13 @@
     });
   }
 
-    /* ---------- 12. Tap-a-word glosses (Phase 2) ---------- */
+      /* ---------- 12. Tap-a-word + word discovery ---------- */
   /* Reads window.YW_GLOSSES (loaded before this file) for the primary
-     lookup, and falls back to the vocab table already on the page. Never
-     alters stored text: harakat are stripped for comparison only. Never
-     touches the Quranic verse (it lives outside .story). */
+     lookup, and falls back to the vocab table already on the page.
+     Never alters stored text: harakat are stripped for comparison only.
+     Never touches the Quranic verse (it lives outside .story).
+     Everything the reader collects lives in localStorage under
+     yw.words.level1.* — nothing is sent anywhere. */
   (function () {
     var HARAKAT_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
     var WORD_CHAR_RE = /[\u0621-\u064A\u0660-\u0669\u0670\u06D6-\u06ED\u0610-\u061A\u064B-\u065F]/;
@@ -256,7 +258,7 @@
     function strip(s) { return s.replace(HARAKAT_RE, ''); }
     function isWordChar(c) { return WORD_CHAR_RE.test(c); }
 
-    /* Fallback: vocab table already in the DOM. */
+    /* ----- vocabulary fallback ----- */
     var vocabMap = new Map();
     var rows = document.querySelectorAll('.vocab tbody tr');
     rows.forEach(function (r) {
@@ -271,41 +273,61 @@
       });
     });
 
-    function lookupEntry(strippedKey) {
-      var g = window.YW_GLOSSES && window.YW_GLOSSES[strippedKey];
+    function lookupEntry(key) {
+      var g = window.YW_GLOSSES && window.YW_GLOSSES[key];
       if (g) return { ar: g.ar, tr: g.tr, en: g.en };
-      if (vocabMap.has(strippedKey)) return vocabMap.get(strippedKey);
+      if (vocabMap.has(key)) return vocabMap.get(key);
       return null;
     }
 
-    if (!vocabMap.size && !window.YW_GLOSSES) return; // nothing to look up
+    var stories = document.querySelectorAll('.story p[lang="ar"]');
+    if (!stories.length) return; // not a level page
 
-    /* One-time hint, dismissible, remembered per browser. */
-    var HINT_KEY = 'yw.wordtap.hint';
-    var hintEl = null;
-    function killHint() {
-      if (!hintEl) return;
-      var h = hintEl;
-      hintEl = null;
-      h.classList.add('is-out');
-      setTimeout(function () { h.remove(); }, 320);
-      try { localStorage.setItem(HINT_KEY, '1'); } catch (e) {}
-    }
-    var hintSeen = false;
-    try { hintSeen = !!localStorage.getItem(HINT_KEY); } catch (e) {}
-    if (!hintSeen && document.querySelector('.story p[lang="ar"]')) {
-      hintEl = document.createElement('div');
-      hintEl.className = 'wordpop-hint';
-      hintEl.setAttribute('role', 'status');
-      hintEl.innerHTML =
-        '<span>Tap or click any Arabic word to see its meaning.</span>' +
-        '<button type="button" aria-label="Dismiss">×</button>';
-      document.body.appendChild(hintEl);
-      hintEl.querySelector('button').addEventListener('click', killHint);
-      setTimeout(killHint, 8000);
+    /* ----- collection state ----- */
+    var STORE_KEY = 'yw.words.level1';
+    var MS_KEY    = STORE_KEY + '.ms';
+    var collected = new Set(store.get(STORE_KEY, []));
+    var shownMs   = new Set(store.get(MS_KEY, []));
+
+    /* ----- total unique discoverable words in the story ----- */
+    var totalSet = new Set();
+    document.querySelectorAll('#version-a .story p[lang="ar"]').forEach(function (p) {
+      strip(p.textContent).split(/[^\u0621-\u064A]+/).forEach(function (w) {
+        if (w && lookupEntry(w)) totalSet.add(w);
+      });
+    });
+    var total = totalSet.size || 1;
+
+    /* ----- toolbar counter (injected, not in HTML) ----- */
+    var counter = document.createElement('button');
+    counter.type = 'button';
+    counter.className = 'toolbar__words js-only';
+    counter.setAttribute('aria-label', 'Words you have discovered');
+    counter.setAttribute('aria-expanded', 'false');
+    counter.setAttribute('aria-controls', 'wordbook');
+    var counterControls = document.querySelector('.toolbar__inner .controls');
+    if (counterControls && counterControls.parentNode) {
+      counterControls.parentNode.insertBefore(counter, counterControls);
+    } else {
+      var inner = document.querySelector('.toolbar__inner');
+      if (inner) inner.appendChild(counter);
     }
 
-    /* Popover — created once, reused. */
+    function paintCounter(bump) {
+      counter.innerHTML =
+        '<span class="toolbar__words__count">' + collected.size + '</span>' +
+        '<span class="toolbar__words__sep">/</span>' +
+        '<span class="toolbar__words__total">' + total + '</span>';
+      counter.setAttribute('title', collected.size + ' of ' + total + ' words found');
+      if (bump) {
+        counter.classList.remove('is-bump');
+        void counter.offsetWidth;
+        counter.classList.add('is-bump');
+      }
+    }
+    paintCounter(false);
+
+    /* ----- popover (unchanged shape, plus "new" badge slot) ----- */
     var pop = document.createElement('div');
     pop.className = 'wordpop';
     pop.setAttribute('role', 'status');
@@ -322,19 +344,185 @@
     var popTr = pop.querySelector('.wordpop__tr');
     var popEn = pop.querySelector('.wordpop__en');
 
-    function hide() { pop.hidden = true; }
-    function show(entry) {
+    function hidePop() { pop.hidden = true; }
+    function showPop(entry, isNew) {
       killHint();
       popAr.textContent = entry.ar;
       popTr.textContent = entry.tr;
       popEn.textContent = entry.en;
+      pop.classList.remove('is-new');
+      if (isNew) {
+        var badge = document.createElement('span');
+        badge.className = 'wordpop__badge';
+        badge.textContent = 'new';
+        popTr.appendChild(document.createTextNode(' '));
+        popTr.appendChild(badge);
+        void pop.offsetWidth;
+        pop.classList.add('is-new');
+      }
       pop.hidden = false;
     }
-    pop.querySelector('.wordpop__close').addEventListener('click', hide);
+    pop.querySelector('.wordpop__close').addEventListener('click', hidePop);
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !pop.hidden) hide();
+      if (e.key === 'Escape') {
+        if (!pop.hidden) hidePop();
+        if (drawer.classList.contains('is-open')) closeDrawer();
+      }
     });
 
+    /* ----- one-time hint ----- */
+    var HINT_KEY = 'yw.wordtap.hint';
+    var hintEl = null;
+    function killHint() {
+      if (!hintEl) return;
+      var h = hintEl; hintEl = null;
+      h.classList.add('is-out');
+      setTimeout(function () { h.remove(); }, 320);
+      try { localStorage.setItem(HINT_KEY, '1'); } catch (e) {}
+    }
+    var hintSeen = false;
+    try { hintSeen = !!localStorage.getItem(HINT_KEY); } catch (e) {}
+    if (!hintSeen) {
+      hintEl = document.createElement('div');
+      hintEl.className = 'wordpop-hint';
+      hintEl.setAttribute('role', 'status');
+      hintEl.innerHTML =
+        '<span>Tap or click any Arabic word to see its meaning.</span>' +
+        '<button type="button" aria-label="Dismiss">×</button>';
+      document.body.appendChild(hintEl);
+      hintEl.querySelector('button').addEventListener('click', killHint);
+      setTimeout(killHint, 8000);
+    }
+
+    /* ----- milestones ----- */
+    var MILESTONES = [
+      { pct: 0,   ar: 'بِسْمِ اللَّهِ',        en: 'you begin.' },
+      { pct: 25,  ar: 'رُبْعُ الطَّرِيقِ',      en: 'a quarter of the way.' },
+      { pct: 50,  ar: 'نِصْفُ الطَّرِيقِ',       en: 'halfway.' },
+      { pct: 75,  ar: 'ثَلَاثَةُ أَرْبَاعٍ',      en: 'three quarters.' },
+      { pct: 100, ar: 'تَمَّ يَوْمُكَ',          en: 'your day is complete.' }
+    ];
+
+    var toastEl = null;
+    var toastTimer = null;
+    function toastMilestone(m) {
+      if (toastEl) { toastEl.remove(); toastEl = null; }
+      clearTimeout(toastTimer);
+      toastEl = document.createElement('div');
+      toastEl.className = 'milestone is-on';
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      toastEl.innerHTML =
+        '<div class="milestone__card">' +
+          '<p class="milestone__ar" lang="ar" dir="rtl"></p>' +
+          '<p class="milestone__en"></p>' +
+        '</div>';
+      toastEl.querySelector('.milestone__ar').textContent = m.ar;
+      toastEl.querySelector('.milestone__en').textContent = m.en;
+      document.body.appendChild(toastEl);
+      toastTimer = setTimeout(function () {
+        if (toastEl) { toastEl.classList.remove('is-on'); }
+        setTimeout(function () { if (toastEl) { toastEl.remove(); toastEl = null; } }, 400);
+      }, 3200);
+    }
+
+    function checkMilestone() {
+      var count = collected.size;
+      var first = null;
+      for (var i = 0; i < MILESTONES.length; i++) {
+        var m = MILESTONES[i];
+        var threshold = m.pct === 0 ? 1 : Math.ceil(total * m.pct / 100);
+        if (count >= threshold && !shownMs.has(m.pct)) {
+          if (!first) first = m;
+          shownMs.add(m.pct);
+        }
+      }
+      if (first) {
+        store.set(MS_KEY, Array.from(shownMs));
+        toastMilestone(first);
+      }
+    }
+
+    /* ----- words drawer ----- */
+    var drawer = document.createElement('div');
+    drawer.id = 'wordbook';
+    drawer.className = 'wordbook';
+    drawer.setAttribute('aria-hidden', 'true');
+    drawer.innerHTML =
+      '<div class="wordbook__panel" role="dialog" aria-labelledby="wordbook-h">' +
+        '<div class="wordbook__head">' +
+          '<h2 class="wordbook__title" id="wordbook-h">Your words</h2>' +
+          '<span class="wordbook__count"></span>' +
+          '<button type="button" class="wordbook__close" aria-label="Close">×</button>' +
+        '</div>' +
+        '<ul class="wordbook__list"></ul>' +
+        '<p class="wordbook__clear-wrap">' +
+          '<button type="button" class="linkbtn wordbook__clear">clear my words</button>' +
+        '</p>' +
+      '</div>';
+    document.body.appendChild(drawer);
+
+    function renderDrawer() {
+      var list = drawer.querySelector('.wordbook__list');
+      list.innerHTML = '';
+      if (!collected.size) {
+        var empty = document.createElement('li');
+        empty.className = 'wordbook__empty';
+        empty.textContent = 'Tap any Arabic word to begin. Every word you find will appear here.';
+        list.appendChild(empty);
+      } else {
+        Array.from(collected).sort().forEach(function (key) {
+          var entry = lookupEntry(key);
+          if (!entry) return;
+          var li = document.createElement('li');
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'wordbook__item';
+          btn.innerHTML =
+            '<span class="wordbook__ar" lang="ar" dir="rtl"></span>' +
+            '<span class="wordbook__en"><span class="en"></span><small class="tr"></small></span>';
+          btn.querySelector('.wordbook__ar').textContent = entry.ar;
+          btn.querySelector('.en').textContent = entry.en;
+          btn.querySelector('.tr').textContent = entry.tr;
+          btn.addEventListener('click', function () {
+            closeDrawer();
+            showPop(entry, false);
+          });
+          li.appendChild(btn);
+          list.appendChild(li);
+        });
+      }
+      drawer.querySelector('.wordbook__count').textContent = collected.size + ' of ' + total;
+    }
+
+    function openDrawer() {
+      renderDrawer();
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      counter.setAttribute('aria-expanded', 'true');
+    }
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      counter.setAttribute('aria-expanded', 'false');
+    }
+
+    counter.addEventListener('click', openDrawer);
+    drawer.addEventListener('click', function (e) {
+      if (e.target === drawer) closeDrawer();
+    });
+    drawer.querySelector('.wordbook__close').addEventListener('click', closeDrawer);
+    drawer.querySelector('.wordbook__clear').addEventListener('click', function () {
+      if (!window.confirm('Clear all collected words? This does not affect your days-read progress.')) return;
+      collected = new Set();
+      shownMs = new Set();
+      store.del(STORE_KEY);
+      store.del(MS_KEY);
+      paintCounter(false);
+      renderDrawer();
+    });
+
+    /* ----- tokenizer + multi-word resolution ----- */
     function tokenize(text) {
       var out = [], i = 0;
       while (i < text.length) {
@@ -346,9 +534,6 @@
       return out;
     }
 
-    /* Resolve a word at an offset: exact word → word+next → prev+word →
-       prev+word+next. Lets multi-word entries (اللَّهُ أَكْبَرُ, يَا رَبِّ)
-       resolve from any of their words. */
     function findByOffset(text, offset) {
       var toks = tokenize(text);
       if (!toks.length) return null;
@@ -371,8 +556,9 @@
         tries.push(toks[idx - 1].word + ' ' + toks[idx].word + ' ' + toks[idx + 1].word);
       }
       for (var k = 0; k < tries.length; k++) {
-        var entry = lookupEntry(strip(tries[k]));
-        if (entry) return entry;
+        var key = strip(tries[k]);
+        var entry = lookupEntry(key);
+        if (entry) return { entry: entry, key: key };
       }
       return null;
     }
@@ -396,7 +582,6 @@
 
     function wordAtPoint(p, x, y) {
       var node = null, offset = 0;
-
       if (document.caretPositionFromPoint) {
         try {
           var pos = document.caretPositionFromPoint(x, y);
@@ -410,21 +595,20 @@
         } catch (e) {}
       }
       if (!node) return null;
-
       var t = nearestTextNode(node, offset);
       if (!t) return null;
       if (!t.node.parentElement ||
           !t.node.parentElement.closest('.story p[lang="ar"]')) return null;
-
       return findByOffset(t.node.textContent, t.offset);
     }
 
     document.addEventListener('click', function (e) {
       if (pop.contains(e.target)) return;
+      if (drawer.contains(e.target)) return;
       if (!e.target || !e.target.closest) return;
 
       var p = e.target.closest('.story p[lang="ar"]');
-      if (!p) { hide(); return; }
+      if (!p) { hidePop(); return; }
 
       var sel = window.getSelection();
       if (sel && !sel.isCollapsed && sel.toString().trim().length > 1) return;
@@ -436,9 +620,17 @@
         y = r.top + r.height / 2;
       }
 
-      var entry = wordAtPoint(p, x, y);
-      if (!entry) { hide(); return; }
-      show(entry);
+      var found = wordAtPoint(p, x, y);
+      if (!found) { hidePop(); return; }
+
+      var isNew = !collected.has(found.key);
+      if (isNew) {
+        collected.add(found.key);
+        store.set(STORE_KEY, Array.from(collected));
+        paintCounter(true);
+      }
+      showPop(found.entry, isNew);
+      if (isNew) checkMilestone();
     });
   })();
 })();

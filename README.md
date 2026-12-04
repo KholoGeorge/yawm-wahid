@@ -71,10 +71,7 @@ panel slides up with the headword, transliteration, and English.
 
 ## Tap-a-word glosses for Level 1
 
-Every Arabic word in the Level 1 story now has a translation when tapped
-or clicked. The translations live in `assets/js/glosses-level-1.js` —
-one entry per unique word form, keyed by the harakat-stripped Arabic so
-that inflected and suffixed forms resolve to their base meaning.
+Every Arabic word in the story now has a translation when tapped or clicked. The translations live in `assets/js/glosses-level-1.js` — one entry per unique word form, keyed by the harakat-stripped Arabic so that inflected and suffixed forms resolve to their base meaning.
 
 - **`content/level-1.json` is untouched.** The glosses file is separate.
 - **The vocab table is still the fallback.** If a stripped form is not
