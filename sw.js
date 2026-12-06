@@ -1,19 +1,27 @@
 /* Yawm Wahid service worker — bump CACHE when you ship content changes. */
-const CACHE = 'yawm-wahid-v1';
+const CACHE = 'yawm-wahid-v2';
 
 const PRECACHE = [
   '/',
   '/index.html',
-  '/level-1/',
-  '/level-1/index.html',
   '/assets/css/main.css',
-  '/assets/js/glosses-level-1.js',
-  '/assets/js/audio-level-1.js',
   '/assets/js/main.js',
   '/manifest.webmanifest',
   '/assets/icons/icon.svg',
   '/assets/icons/icon-192.png',
-  '/assets/icons/icon-512.png'
+  '/assets/icons/icon-512.png',
+  '/level-1/',
+  '/level-1/index.html',
+  '/assets/js/audio-level-1.js',
+  '/assets/js/glosses-level-1.js',
+  '/level-2/',
+  '/level-2/index.html',
+  '/assets/js/audio-level-2.js',
+  '/assets/js/glosses-level-2.js',
+  '/level-3/',
+  '/level-3/index.html',
+  '/assets/js/glosses-level-3.js',
+  '/assets/js/audio-level-3.js'
 ];
 
 self.addEventListener('install', (e) => {

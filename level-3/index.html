@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 3 · The Day Has a Shape — Yawm Wahid</title>
+<meta name="description" content="Level 3 of Yawm Wahid. The same day one more time — every sentence of Levels 1 and 2 still here, with iḍāfa, connectors, and detail woven in.">
+<meta name="theme-color" content="#0B1530">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+<link rel="preload" href="/assets/fonts/amiri-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/amiri-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ STICKY TOOLBAR ============ -->
+<header class="toolbar">
+  <div class="toolbar__inner">
+    <a class="brand" href="/" lang="ar" dir="rtl">يَوْمٌ وَاحِدٌ <span class="brand__sub">Level 3</span></a>
+
+    <div class="controls js-only">
+      <div class="seg" role="group" aria-label="Version">
+        <button type="button" data-version-btn="a" aria-pressed="true">Arabic only</button>
+        <button type="button" data-version-btn="b" aria-pressed="false">Arabic + English</button>
+      </div>
+      <button type="button" id="play-day-btn" aria-pressed="false">
+        <span class="play-day-btn__icon" aria-hidden="true">▶</span>
+        <span class="play-day-btn__label">Listen</span>
+      </button>
+      <button type="button" id="tashkeel-btn" aria-pressed="true">Harakat <span>on</span></button>
+      <button type="button" id="theme-btn" aria-pressed="false">Dark</button>
+      <div class="fontctl">
+        <button type="button" id="font-dec" aria-label="Decrease Arabic font size">A−</button>
+        <button type="button" id="font-inc" aria-label="Increase Arabic font size">A+</button>
+      </div>
+      <button type="button" id="print-btn">Download PDF</button>
+      <button type="button" id="printfriendly-btn" aria-pressed="false">Print-friendly</button>
+    </div>
+  </div>
+
+  <nav class="timeline" aria-label="Jump to a section of the day">
+    <a href="#a-night"    data-section="night"    aria-label="1. The Night"><span>The Night</span></a>
+    <a href="#a-fajr"     data-section="fajr"     aria-label="2. Fajr"><span>Fajr</span></a>
+    <a href="#a-wudu"     data-section="wudu"     aria-label="3. Wudu"><span>Wudu</span></a>
+    <a href="#a-prayer"   data-section="prayer"   aria-label="4. The Prayer"><span>Prayer</span></a>
+    <a href="#a-morning"  data-section="morning"  aria-label="5. The Morning"><span>Morning</span></a>
+    <a href="#a-dhuhr"    data-section="dhuhr"    aria-label="6. Dhuhr"><span>Dhuhr</span></a>
+    <a href="#a-test"     data-section="test"     aria-label="7. The Test"><span>The Test</span></a>
+    <a href="#a-asr"      data-section="asr"      aria-label="8. Asr"><span>Asr</span></a>
+    <a href="#a-maghrib"  data-section="maghrib"  aria-label="9. Maghrib"><span>Maghrib</span></a>
+    <a href="#a-isha"     data-section="isha"     aria-label="10. Isha"><span>Isha</span></a>
+    <a href="#a-muhasaba" data-section="muhasaba" aria-label="11. The Self-Accounting"><span>Muhasaba</span></a>
+  </nav>
+</header>
+
+<p id="print-hint" class="hint" hidden>Choose “Save as PDF” in the print dialog.</p>
+
+<main id="main">
+
+  <!-- ============ INTRO ============ -->
+    <section class="intro" data-sky="night">
+    <div class="wrap">
+      <h2 style="margin-top:2.5rem">How To Use This Page</h2>
+      <ol>
+            <li>Press <b>listen</b> on the header and shadow (mimic) the speaker. Once is okay if you wish but feel free to repeat this step if you wish.</li>
+            <li>Enable <b>Arabic + English</b> mode then press <b>Listen</b> again but this time read the english lines as you shadow the audio.</li>
+            <li>With <b>Arabic + English</b> mode still enabled, shadow the audio again but this time read the arabic as you shadow the audio.</li>
+            <li>There is no shadowing in this step. Now read just the Arabic on your own, the relevant ayah and/or ahadith and the simple grammar rules.</li>
+            <li>If this reading was difficult, read the Arabic again on your won but if you feel you understand it and find it easy then repeat step 1 again (i.e. shadow the full audio)</li>
+      </ol>
+  </section>
+
+
+  <!-- ============ VERSION A ============ -->
+  <section class="version" id="version-a" aria-labelledby="version-a-h">
+    <div class="version__head">
+      <h2 id="version-a-h">Version A — Arabic only</h2>
+      <p>Read straight through. If a line stops you, open “Peek” under it.</p>
+    </div>
+
+    <article class="story" id="a-night" data-sky="night" aria-labelledby="a-night-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">01</p>
+          <h3 class="sec-title" id="a-night-t" lang="ar" dir="rtl">اللَّيْلُ</h3>
+          <p class="sec-sub">The Night</p>
+        </div>
+        <p lang="ar" dir="rtl">اللَّيْلُ طَوِيلٌ. أَيُّوبُ فِي الغُرْفَةِ. هُوَ جَالِسٌ عَلَى السَّرِيرِ. الغُرْفَةُ مُظْلِمَةٌ. هُوَ لَا يَنَامُ. هُوَ يَنْظُرُ إِلَى الهَاتِفِ. الهَاتِفُ فِي يَدِهِ. هُوَ يَنْظُرُ إِلَيْهِ طَوِيلًا. قَلْبُهُ فَارِغٌ. هُوَ يَقُولُ: «أَنَا مُتْعَبٌ.» ثُمَّ يَقُولُ: «أَنَا سَهِرْتُ كَثِيرًا، وَأَنَا ضَيَّعْتُ الوَقْتَ.» الغُرْفَةُ صَامِتَةٌ، وَهُوَ وَحْدَهُ فِيهَا. اللَّيْلُ مَازَالَ طَوِيلًا. صَوْتُ السَّاعَةِ يَأْتِي مِنْ غُرْفَةِ الجِيرَانِ. لِأَنَّ اللَّيْلَ طَوِيلٌ، يَظُنُّ أَيُّوبُ أَنَّ الصُّبْحَ بَعِيدٌ.</p>
+        <details class="peek"><summary>Peek · English</summary><p class="en">The night is long. Ayyub is in the room. He is sitting on the bed. The room is dark. He is not sleeping. He looks at the phone. The phone is in his hand. He looks at it for a long time. His heart is empty. He says: "I am tired." Then he says: "I stayed up a lot, and I wasted the time." The room is silent, and he is alone in it. The night is still long. The sound of the clock comes from the neighbours' room. Because the night is long, Ayyub thinks that morning is far.</p></details>
+      </div>
+    </article>
+
+    <article class="story" id="a-fajr" data-sky="fajr" aria-labelledby="a-fajr-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">02</p>
+          <h3 class="sec-title" id="a-fajr-t" lang="ar" dir="rtl">الفَجْرُ</h3>
+          <p class="sec-sub">Fajr</p>
+        </div>
+        <p lang="ar" dir="rtl">الغُرْفَةُ هَادِئَةٌ. الوَقْتُ فَجْرٌ. المُؤَذِّنُ يَقُولُ: «اللَّهُ أَكْبَرُ.» الصَّوْتُ مِنَ المَسْجِدِ، وَالمَسْجِدُ قَرِيبٌ مِنَ البَيْتِ. صَوْتُ المُؤَذِّنِ يَمْلَأُ الشَّارِعَ. أَيُّوبُ يَسْمَعُ الصَّوْتَ. نَفْسُهُ تَقُولُ: «أَنْتَ مُتْعَبٌ. السَّرِيرُ قَرِيبٌ.» ثُمَّ تَقُولُ: «أَنْتَ سَهِرْتَ كَثِيرًا. الصَّلَاةُ بَعْدَ سَاعَةٍ.» قَلْبُهُ يَقُولُ: «يَكْفِي.» أَيُّوبُ يَقُومُ مِنَ السَّرِيرِ. الأَرْضُ بَارِدَةٌ. هُوَ يَقِفُ قَلِيلًا. ثُمَّ يَذْهَبُ إِلَى الحَمَّامِ. بَابُ الحَمَّامِ مَفْتُوحٌ.</p>
+        <details class="peek"><summary>Peek · English</summary><p class="en">The room is quiet. The time is Fajr. The mu'adhdhin says: "Allahu akbar." The sound is from the masjid, and the masjid is near the house. The mu'adhdhin's voice fills the street. Ayyub hears the voice. His nafs says: "You are tired. The bed is near." Then it says: "You stayed up a lot. The prayer is in an hour." His heart says: "Enough." Ayyub gets up from the bed. The floor is cold. He stands a little. Then he goes to the bathroom. The bathroom door is open.</p></details>
+      </div>
+    </article>
+
+    <article class="story" id="a-wudu" data-sky="wudu" aria-labelledby="a-wudu-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">03</p>
+          <h3 class="sec-title" id="a-wudu-t" lang="ar" dir="rtl">الوُضُوءُ</h3>
+          <p class="sec-sub">Wudu</p>
+        </div>
+        <p lang="ar" dir="rtl">أَيُّوبُ فِي الحَمَّامِ. المِرْآةُ أَمَامَهُ، وَوَجْهُهُ فِيهَا مُتْعَبٌ. المَاءُ بَارِدٌ. قَبْلَ الصَّلَاةِ يَتَوَضَّأُ أَيُّوبُ. هُوَ يَغْسِلُ وَجْهَهُ. هُوَ يَمْسَحُ رَأْسَهُ. المَاءُ يَنْزِلُ مِنْ وَجْهِهِ. ثُمَّ يَتَذَكَّرُ: «الذُّنُوبُ تَخْرُجُ مَعَ المَاءِ.» هُوَ يَقُولُ: «يَا رَبِّ، أَنَا هُنَا.» وَيَقُولُ: «أَنَا غِبْتُ عَنْكَ طَوِيلًا.» المَاءُ عَلَى وَجْهِهِ، وَقَلْبُهُ يَرْتَعِشُ قَلِيلًا. قَطَرَاتُ المَاءِ تَنْزِلُ فِي الحَوْضِ. كُلُّ قَطْرَةٍ تَحْمِلُ شَيْئًا مِنْ ذُنُوبِهِ، كَمَا قَالَ النَّبِيُّ ﷺ.</p>
+        <details class="peek"><summary>Peek · English</summary><p class="en">Ayyub is in the bathroom. The mirror is in front of him, and his face in it is tired. The water is cold. Before the prayer, Ayyub performs wudu. He washes his face. He wipes his head. The water comes down from his face. Then he remembers: "Sins come out with the water." He says: "O my Lord, I am here." And he says: "I was away from You for a long time." The water is on his face, and his heart trembles a little. Drops of water fall into the basin. Every drop carries something of his sins, as the Prophet ﷺ said.</p></details>
+      </div>
+    </article>
+
+    <article class="story" id="a-prayer" data-sky="prayer" aria-labelledby="a-prayer-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">04</p>
+          <h3 class="sec-title" id="a-prayer-t" lang="ar" dir="rtl">الصَّلَاةُ</h3>
+          <p class="sec-sub">The Prayer</p>
+        </div>
+        <p lang="ar" dir="rtl">أَيُّوبُ فِي الغُرْفَةِ. هُوَ وَحْدَهُ. بَعْدَ الوُضُوءِ يَقِفُ أَمَامَ القِبْلَةِ، وَيَتَذَكَّرُ: «أَنَا تَرَكْتُ الصَّلَاةَ طَوِيلًا.» هُوَ يُصَلِّي. هُوَ يَسْجُدُ. وَجْهُهُ قَرِيبٌ مِنَ الأَرْضِ. هُوَ يَبْكِي. الدُّمُوعُ تَنْزِلُ عَلَى الأَرْضِ. هُوَ يَقُولُ: «يَا رَبِّ، أَنَا أَرْجِعُ إِلَيْكَ. أَنْتَ رَحِيمٌ.» ثُمَّ يَقُولُ: «أَنَا نَسِيتُكَ، وَأَنْتَ مَا نَسِيتَنِي.» بَعْدَ الصَّلَاةِ يَجْلِسُ قَلِيلًا. الغُرْفَةُ هَادِئَةٌ. قَلْبُهُ أَخَفُّ مِنْ قَبْلُ. سَجَّادَتُهُ تَحْتَهُ، وَيَدَاهُ عَلَى رُكْبَتَيْهِ.</p>
+        <details class="peek"><summary>Peek · English</summary><p class="en">Ayyub is in the room. He is alone. After the wudu he stands in front of the qibla, and he remembers: "I left the prayer for a long time." He prays. He prostrates. His face is close to the ground. He cries. The tears come down onto the ground. He says: "O my Lord, I return to You. You are merciful." Then he says: "I forgot You, and You did not forget me." After the prayer he sits a little. The room is quiet. His heart is lighter than before. His prayer-rug is under him, and his hands are on his knees.</p></details>
+      </div>
+    </article>
+
+    <article class="story" id="a-morning" data-sky="morning" aria-labelledby="a-morning-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">05</p>
+          <h3 class="sec-title" id="a-morning-t" lang="ar" dir="rtl">الصَّبَاحُ</h3>
+          <p class="sec-sub">The Morning</p>
+        </div>
+        <p lang="ar" dir="rtl">بَعْدَ الصَّلَاةِ تَطْلُعُ الشَّمْسُ. الشَّمْسُ فِي السَّمَاءِ. النُّورُ يَدْخُلُ الغُرْفَةَ. أَيُّوبُ يَقْرَأُ الأَذْكَارَ. هُوَ يَفْتَحُ الهَاتِفَ. هُوَ يَحْذِفُ التَّطْبِيقَاتِ. هُوَ يَحْذِفُ الأَرْقَامَ. يَدُهُ ثَقِيلَةٌ، وَالقَرَارُ صَعْبٌ. هُوَ يَنْظُرُ إِلَى الشَّاشَةِ ثَانِيَةً. ثُمَّ يَحْذِفُ تَطْبِيقًا آخَرَ. هُوَ يُنَظِّفُ الغُرْفَةَ. السَّرِيرُ مُرَتَّبٌ. الغُرْفَةُ نَظِيفَةٌ. هِيَ هَادِئَةٌ. قَلْبُهُ خَفِيفٌ. أَشِعَّةُ الشَّمْسِ عَلَى الأَرْضِ. يَدُهُ تَرْتَعِشُ قَلِيلًا، لَكِنَّهُ يُكْمِلُ.</p>
+        <details class="peek"><summary>Peek · English</summary><p class="en">After the prayer the sun rises. The sun is in the sky. The light enters the room. Ayyub reads the morning adhkar. He opens the phone. He deletes the apps. He deletes the numbers. His hand is heavy, and the decision is hard. He looks at the screen a second time. Then he deletes another app. He cleans the room. The bed is tidy. The room is clean. It is quiet. His heart is light. The sun's rays are on the floor. His hand trembles a little, but he finishes.</p></details>
+      </div>
+    </article>
+
+    <article class="story" id="a-dhuhr" data-sky="dhuhr" aria-labelledby="a-dhuhr-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">06</p>
+          <h3 class="sec-title" id="a-dhuhr-t" lang="ar" dir="rtl">الظُّهْرُ</h3>
+          <p class="sec-sub">Dhuhr</p>
+        </div>
+        <p lang="ar" dir="rtl">الشَّمْسُ فَوْقَ الشَّارِعِ. أَيُّوبُ يَذْهَبُ إِلَى المَسْجِدِ. هُوَ يَمْشِي وَحْدَهُ. المَسْجِدُ كَبِيرٌ. النَّاسُ فِي المَسْجِدِ. هُوَ يَخْجَلُ. هُوَ يَقِفُ فِي الصَّفِّ. هُوَ يَنْظُرُ إِلَى الأَرْضِ. رَجُلٌ يَنْظُرُ إِلَيْهِ. الرَّجُلُ لَا يَعْرِفُهُ. هُوَ يَبْتَسِمُ. أَيُّوبُ يَقُولُ: «أَنَا مِنْهُمْ.» ثُمَّ يَقُولُ: «أَنَا هَرَبْتُ كَثِيرًا، وَالآنَ أَنَا هُنَا.» بَعْدَ الصَّلَاةِ يَجْلِسُ فِي المُصَلَّى قَلِيلًا. لَا يَتَكَلَّمُ مَعَ أَحَدٍ، لَكِنَّهُ لَا يَخْجَلُ. بَابُ المَسْجِدِ مَفْتُوحٌ، وَالنَّاسُ يَدْخُلُونَ وَيَخْرُجُونَ.</p>
+        <details class="peek"><summary>Peek · English</summary><p class="en">The sun is above the street. Ayyub goes to the masjid. He walks alone. The masjid is big. The people are in the masjid. He feels ashamed. He stands in the row. He looks at the ground. A man looks at him. The man does not know him. He smiles. Ayyub says: "I am one of them." Then he says: "I ran away a lot, and now I am here." After the prayer he sits in the prayer area a little. He does not speak with anyone, but he is not ashamed. The door of the masjid is open, and the people enter and leave.</p></details>
+      </div>
+    </article>
+
+    <article class="story" id="a-test" data-sky="test" aria-labelledby="a-test-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">07</p>
+          <h3 class="sec-title" id="a-test-t" lang="ar" dir="rtl">الاِخْتِبَارُ</h3>
+          <p class="sec-sub">The Test</p>
+        </div>
+        <p lang="ar" dir="rtl">بَعْدَ الظُّهْرِ أَيُّوبُ جَالِسٌ فِي الغُرْفَةِ. الهَاتِفُ عَلَى الطَّاوِلَةِ. الهَاتِفُ يَرِنُّ. هَذَا صَدِيقٌ قَدِيمٌ. هُوَ يَكْتُبُ: «أَيْنَ أَنْتَ؟ أَنَا أَنْتَظِرُكَ اللَّيْلَةَ.» ثُمَّ يَكْتُبُ: «أَنَا اشْتَقْتُ إِلَيْكَ.» أَيُّوبُ يَنْظُرُ إِلَى الرِّسَالَةِ. قَلْبُهُ يَدُقُّ. يَدُهُ عَلَى الهَاتِفِ. نَفْسُهُ تَقُولُ: «مَرَّةً وَاحِدَةً.» وَتَقُولُ: «أَنْتَ صَلَّيْتَ اليَوْمَ. هَذَا يَكْفِي.» هُوَ يَتَذَكَّرُ: «اللَّهُ يَرَانِي.» هُوَ يَقُولُ: «لَا.» هُوَ يَضَعُ الهَاتِفَ. الهَاتِفُ بَعِيدٌ عَنْ يَدِهِ، وَقَلْبُهُ يَهْدَأُ. نَافِذَةُ الغُرْفَةِ مَفْتُوحَةٌ. الهَوَاءُ يَدْخُلُ. أَيُّوبُ يَتَنَفَّسُ بَطِيئًا.</p>
+        <details class="peek"><summary>Peek · English</summary><p class="en">After Dhuhr, Ayyub is sitting in the room. The phone is on the table. The phone rings. This is an old friend. He writes: "Where are you? I am waiting for you tonight." Then he writes: "I missed you." Ayyub looks at the message. His heart pounds. His hand is on the phone. His nafs says: "One time." And it says: "You prayed today. This is enough." He remembers: "Allah sees me." He says: "No." He puts down the phone. The phone is far from his hand, and his heart calms. The window of the room is open. The air enters. Ayyub breathes slowly.</p></details>
+      </div>
+    </article>
+
+    <article class="story" id="a-asr" data-sky="asr" aria-labelledby="a-asr-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">08</p>
+          <h3 class="sec-title" id="a-asr-t" lang="ar" dir="rtl">العَصْرُ</h3>
+          <p class="sec-sub">Asr</p>
+        </div>
+        <p lang="ar" dir="rtl">الوَقْتُ قَبْلَ المَغْرِبِ. الشَّمْسُ تَنْزِلُ فِي السَّمَاءِ. أَيُّوبُ مُتْعَبٌ. رَأْسُهُ ثَقِيلٌ. هُوَ يُصَلِّي العَصْرَ. هُوَ يَقُولُ: «أَنَا ضَعِيفٌ. أَنْتَ قَوِيٌّ. يَا رَبِّ، أَنَا أُرِيدُ الثَّبَاتَ.» ثُمَّ يَقُولُ: «أَنَا قُلْتُ لَا، وَأَنَا خَائِفٌ مِنَ اللَّيْلَةِ.» بَعْدَ الصَّلَاةِ يَجْلِسُ قَلِيلًا. يَنْظُرُ إِلَى السَّمَاءِ. اللَّيْلُ قَادِمٌ، وَهُوَ يَذْكُرُ اللهَ فِي قَلْبِهِ. نُورُ العَصْرِ أَصْفَرُ، وَهُوَ نُورٌ هَادِئٌ.</p>
+        <details class="peek"><summary>Peek · English</summary><p class="en">The time is before Maghrib. The sun is going down in the sky. Ayyub is tired. His head is heavy. He prays Asr. He says: "I am weak. You are Strong. O my Lord, I want steadfastness." Then he says: "I said no, and I am afraid of tonight." After the prayer he sits a little. He looks at the sky. The night is coming, and he remembers Allah in his heart. The Asr light is yellow, and it is a calm light.</p></details>
+      </div>
+    </article>
+
+    <article class="story" id="a-maghrib" data-sky="maghrib" aria-labelledby="a-maghrib-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">09</p>
+          <h3 class="sec-title" id="a-maghrib-t" lang="ar" dir="rtl">المَغْرِبُ</h3>
+          <p class="sec-sub">Maghrib</p>
+        </div>
+        <p lang="ar" dir="rtl">الشَّمْسُ تَغِيبُ. السَّمَاءُ حَمْرَاءُ. الهَوَاءُ بَارِدٌ. أَيُّوبُ يَجْلِسُ وَحْدَهُ. هُوَ يَنْظُرُ إِلَى الشَّمْسِ. هُوَ يَقُولُ: «يَوْمِي مِثْلُ حَيَاتِي.» ثُمَّ يَقُولُ: «الشَّمْسُ طَلَعَتْ فِي الصَّبَاحِ، وَهِيَ تَغِيبُ الآنَ. أَنَا ضَيَّعْتُ كَثِيرًا مِنْ حَيَاتِي.» هُوَ يَخَافُ. هُوَ يَرْجُو اللَّهَ. السَّمَاءُ تُصْبِحُ أَحْمَرَ ثُمَّ بَنَفْسَجِيَّةً. ثُمَّ تَأْتِي الظُّلْمَةُ. بَيْنَمَا الشَّمْسُ تَغِيبُ، يَرَى أَيُّوبُ طَيْرًا يَعُودُ إِلَى عُشِّهِ.</p>
+        <details class="peek"><summary>Peek · English</summary><p class="en">The sun is setting. The sky is red. The air is cold. Ayyub sits alone. He looks at the sun. He says: "My day is like my life." Then he says: "The sun rose in the morning, and it is setting now. I wasted a lot of my life." He fears. He hopes in Allah. The sky becomes redder, then purple. Then the darkness comes. While the sun sets, Ayyub sees a bird returning to its nest.</p></details>
+      </div>
+    </article>
+
+    <article class="story" id="a-isha" data-sky="isha" aria-labelledby="a-isha-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">10</p>
+          <h3 class="sec-title" id="a-isha-t" lang="ar" dir="rtl">العِشَاءُ</h3>
+          <p class="sec-sub">Isha</p>
+        </div>
+        <p lang="ar" dir="rtl">بَعْدَ المَغْرِبِ يَأْتِي اللَّيْلُ. اللَّيْلُ هَادِئٌ. الهَاتِفُ بَعِيدٌ. أَيُّوبُ يُصَلِّي العِشَاءَ. قَلْبُهُ سَاكِنٌ. هُوَ يَجِدُ السَّلَامَ. السَّلَامُ جَدِيدٌ. هُوَ يَبْتَسِمُ. ثُمَّ يَقُولُ: «أَنَا مَا وَجَدْتُ هَذَا السَّلَامَ قَبْلَ اليَوْمِ.» يَجْلِسُ بَعْدَ الصَّلَاةِ فِي الغُرْفَةِ. الغُرْفَةُ لَيْسَتْ مُظْلِمَةً كَالبَارِحَةِ. سَمَاءُ اللَّيْلِ صَافِيَةٌ، وَفِيهَا نُجُومٌ صَغِيرَةٌ. اللَّيْلُ لَيْسَ طَوِيلًا كَأَوَّلِهِ.</p>
+        <details class="peek"><summary>Peek · English</summary><p class="en">After Maghrib the night comes. The night is quiet. The phone is far. Ayyub prays Isha. His heart is still. He finds peace. The peace is new. He smiles. Then he says: "I did not find this peace before today." He sits after the prayer in the room. The room is not dark like last night. The night sky is clear, and there are small stars in it. The night is not as long as its first part.</p></details>
+      </div>
+    </article>
+
+    <article class="story" id="a-muhasaba" data-sky="muhasaba" aria-labelledby="a-muhasaba-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">11</p>
+          <h3 class="sec-title" id="a-muhasaba-t" lang="ar" dir="rtl">المُحَاسَبَةُ</h3>
+          <p class="sec-sub">The Self-Accounting</p>
+        </div>
+        <p lang="ar" dir="rtl">بَعْدَ العِشَاءِ الغُرْفَةُ سَاكِنَةٌ. النُّورُ قَلِيلٌ. أَيُّوبُ يَجْلِسُ وَحْدَهُ. هُوَ يَأْخُذُ قَلَمًا. الوَرَقَةُ أَمَامَهُ. هُوَ يَكْتُبُ ذُنُوبَهُ. الذُّنُوبُ كَثِيرَةٌ. هُوَ يَكْتُبُ خُطَّتَهُ. الخُطَّةُ صَغِيرَةٌ. هُوَ يَبْكِي. هُوَ يَقُولُ: «يَا رَبِّ، أَنَا تَائِبٌ. أَنْتَ غَفُورٌ.» ثُمَّ يَقُولُ: «اللَّهُ سَتَرَنِي، وَأَنَا عَصَيْتُهُ. وَالآنَ أَنَا رَجَعْتُ إِلَيْكَ.» قَبْلَ النَّوْمِ يَضَعُ القَلَمَ عَلَى الوَرَقَةِ. هُوَ يَنَامُ. قَلْبُهُ نَظِيفٌ. حِبْرُ القَلَمِ عَلَى الوَرَقَةِ جَافٌّ الآنَ. وَقَلْبُ أَيُّوبَ لَيْسَ جَافًّا؛ فِيهِ بَلَلٌ خَفِيفٌ، بَلَلُ الدُّمُوعِ وَالتَّوْبَةِ.</p>
+        <details class="peek"><summary>Peek · English</summary><p class="en">After Isha the room is quiet. The light is dim. Ayyub sits alone. He takes a pen. The paper is in front of him. He writes his sins. The sins are many. He writes his plan. The plan is small. He cries. He says: "O my Lord, I am repentant. You are Forgiving." Then he says: "Allah covered me, and I disobeyed Him. And now I have returned to You." Before sleep he puts the pen on the paper. He sleeps. His heart is clean. The ink of the pen on the paper is dry now. And Ayyub's heart is not dry; in it there is a light wetness, the wetness of tears and repentance.</p></details>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ VERSION B ============ -->
+  <section class="version" id="version-b" aria-labelledby="version-b-h">
+    <div class="version__head">
+      <h2 id="version-b-h">Version B — Arabic with English</h2>
+      <p>One English paragraph under each Arabic paragraph.</p>
+    </div>
+
+    <article class="story" id="b-night" data-sky="night" aria-labelledby="b-night-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">01</p>
+          <h3 class="sec-title" id="b-night-t" lang="ar" dir="rtl">اللَّيْلُ</h3>
+          <p class="sec-sub">The Night</p>
+        </div>
+        <p lang="ar" dir="rtl">اللَّيْلُ طَوِيلٌ. أَيُّوبُ فِي الغُرْفَةِ. هُوَ جَالِسٌ عَلَى السَّرِيرِ. الغُرْفَةُ مُظْلِمَةٌ. هُوَ لَا يَنَامُ. هُوَ يَنْظُرُ إِلَى الهَاتِفِ. الهَاتِفُ فِي يَدِهِ. هُوَ يَنْظُرُ إِلَيْهِ طَوِيلًا. قَلْبُهُ فَارِغٌ. هُوَ يَقُولُ: «أَنَا مُتْعَبٌ.» ثُمَّ يَقُولُ: «أَنَا سَهِرْتُ كَثِيرًا، وَأَنَا ضَيَّعْتُ الوَقْتَ.» الغُرْفَةُ صَامِتَةٌ، وَهُوَ وَحْدَهُ فِيهَا. اللَّيْلُ مَازَالَ طَوِيلًا. صَوْتُ السَّاعَةِ يَأْتِي مِنْ غُرْفَةِ الجِيرَانِ. لِأَنَّ اللَّيْلَ طَوِيلٌ، يَظُنُّ أَيُّوبُ أَنَّ الصُّبْحَ بَعِيدٌ.</p>
+        <p class="en">The night is long. Ayyub is in the room. He is sitting on the bed. The room is dark. He is not sleeping. He looks at the phone. The phone is in his hand. He looks at it for a long time. His heart is empty. He says: "I am tired." Then he says: "I stayed up a lot, and I wasted the time." The room is silent, and he is alone in it. The night is still long. The sound of the clock comes from the neighbours' room. Because the night is long, Ayyub thinks that morning is far.</p>
+      </div>
+    </article>
+
+    <article class="story" id="b-fajr" data-sky="fajr" aria-labelledby="b-fajr-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">02</p>
+          <h3 class="sec-title" id="b-fajr-t" lang="ar" dir="rtl">الفَجْرُ</h3>
+          <p class="sec-sub">Fajr</p>
+        </div>
+        <p lang="ar" dir="rtl">الغُرْفَةُ هَادِئَةٌ. الوَقْتُ فَجْرٌ. المُؤَذِّنُ يَقُولُ: «اللَّهُ أَكْبَرُ.» الصَّوْتُ مِنَ المَسْجِدِ، وَالمَسْجِدُ قَرِيبٌ مِنَ البَيْتِ. صَوْتُ المُؤَذِّنِ يَمْلَأُ الشَّارِعَ. أَيُّوبُ يَسْمَعُ الصَّوْتَ. نَفْسُهُ تَقُولُ: «أَنْتَ مُتْعَبٌ. السَّرِيرُ قَرِيبٌ.» ثُمَّ تَقُولُ: «أَنْتَ سَهِرْتَ كَثِيرًا. الصَّلَاةُ بَعْدَ سَاعَةٍ.» قَلْبُهُ يَقُولُ: «يَكْفِي.» أَيُّوبُ يَقُومُ مِنَ السَّرِيرِ. الأَرْضُ بَارِدَةٌ. هُوَ يَقِفُ قَلِيلًا. ثُمَّ يَذْهَبُ إِلَى الحَمَّامِ. بَابُ الحَمَّامِ مَفْتُوحٌ.</p>
+        <p class="en">The room is quiet. The time is Fajr. The mu'adhdhin says: "Allahu akbar." The sound is from the masjid, and the masjid is near the house. The mu'adhdhin's voice fills the street. Ayyub hears the voice. His nafs says: "You are tired. The bed is near." Then it says: "You stayed up a lot. The prayer is in an hour." His heart says: "Enough." Ayyub gets up from the bed. The floor is cold. He stands a little. Then he goes to the bathroom. The bathroom door is open.</p>
+      </div>
+    </article>
+
+    <article class="story" id="b-wudu" data-sky="wudu" aria-labelledby="b-wudu-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">03</p>
+          <h3 class="sec-title" id="b-wudu-t" lang="ar" dir="rtl">الوُضُوءُ</h3>
+          <p class="sec-sub">Wudu</p>
+        </div>
+        <p lang="ar" dir="rtl">أَيُّوبُ فِي الحَمَّامِ. المِرْآةُ أَمَامَهُ، وَوَجْهُهُ فِيهَا مُتْعَبٌ. المَاءُ بَارِدٌ. قَبْلَ الصَّلَاةِ يَتَوَضَّأُ أَيُّوبُ. هُوَ يَغْسِلُ وَجْهَهُ. هُوَ يَمْسَحُ رَأْسَهُ. المَاءُ يَنْزِلُ مِنْ وَجْهِهِ. ثُمَّ يَتَذَكَّرُ: «الذُّنُوبُ تَخْرُجُ مَعَ المَاءِ.» هُوَ يَقُولُ: «يَا رَبِّ، أَنَا هُنَا.» وَيَقُولُ: «أَنَا غِبْتُ عَنْكَ طَوِيلًا.» المَاءُ عَلَى وَجْهِهِ، وَقَلْبُهُ يَرْتَعِشُ قَلِيلًا. قَطَرَاتُ المَاءِ تَنْزِلُ فِي الحَوْضِ. كُلُّ قَطْرَةٍ تَحْمِلُ شَيْئًا مِنْ ذُنُوبِهِ، كَمَا قَالَ النَّبِيُّ ﷺ.</p>
+        <p class="en">Ayyub is in the bathroom. The mirror is in front of him, and his face in it is tired. The water is cold. Before the prayer, Ayyub performs wudu. He washes his face. He wipes his head. The water comes down from his face. Then he remembers: "Sins come out with the water." He says: "O my Lord, I am here." And he says: "I was away from You for a long time." The water is on his face, and his heart trembles a little. Drops of water fall into the basin. Every drop carries something of his sins, as the Prophet ﷺ said.</p>
+      </div>
+    </article>
+
+    <article class="story" id="b-prayer" data-sky="prayer" aria-labelledby="b-prayer-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">04</p>
+          <h3 class="sec-title" id="b-prayer-t" lang="ar" dir="rtl">الصَّلَاةُ</h3>
+          <p class="sec-sub">The Prayer</p>
+        </div>
+        <p lang="ar" dir="rtl">أَيُّوبُ فِي الغُرْفَةِ. هُوَ وَحْدَهُ. بَعْدَ الوُضُوءِ يَقِفُ أَمَامَ القِبْلَةِ، وَيَتَذَكَّرُ: «أَنَا تَرَكْتُ الصَّلَاةَ طَوِيلًا.» هُوَ يُصَلِّي. هُوَ يَسْجُدُ. وَجْهُهُ قَرِيبٌ مِنَ الأَرْضِ. هُوَ يَبْكِي. الدُّمُوعُ تَنْزِلُ عَلَى الأَرْضِ. هُوَ يَقُولُ: «يَا رَبِّ، أَنَا أَرْجِعُ إِلَيْكَ. أَنْتَ رَحِيمٌ.» ثُمَّ يَقُولُ: «أَنَا نَسِيتُكَ، وَأَنْتَ مَا نَسِيتَنِي.» بَعْدَ الصَّلَاةِ يَجْلِسُ قَلِيلًا. الغُرْفَةُ هَادِئَةٌ. قَلْبُهُ أَخَفُّ مِنْ قَبْلُ. سَجَّادَتُهُ تَحْتَهُ، وَيَدَاهُ عَلَى رُكْبَتَيْهِ.</p>
+        <p class="en">Ayyub is in the room. He is alone. After the wudu he stands in front of the qibla, and he remembers: "I left the prayer for a long time." He prays. He prostrates. His face is close to the ground. He cries. The tears come down onto the ground. He says: "O my Lord, I return to You. You are merciful." Then he says: "I forgot You, and You did not forget me." After the prayer he sits a little. The room is quiet. His heart is lighter than before. His prayer-rug is under him, and his hands are on his knees.</p>
+      </div>
+    </article>
+
+    <article class="story" id="b-morning" data-sky="morning" aria-labelledby="b-morning-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">05</p>
+          <h3 class="sec-title" id="b-morning-t" lang="ar" dir="rtl">الصَّبَاحُ</h3>
+          <p class="sec-sub">The Morning</p>
+        </div>
+        <p lang="ar" dir="rtl">بَعْدَ الصَّلَاةِ تَطْلُعُ الشَّمْسُ. الشَّمْسُ فِي السَّمَاءِ. النُّورُ يَدْخُلُ الغُرْفَةَ. أَيُّوبُ يَقْرَأُ الأَذْكَارَ. هُوَ يَفْتَحُ الهَاتِفَ. هُوَ يَحْذِفُ التَّطْبِيقَاتِ. هُوَ يَحْذِفُ الأَرْقَامَ. يَدُهُ ثَقِيلَةٌ، وَالقَرَارُ صَعْبٌ. هُوَ يَنْظُرُ إِلَى الشَّاشَةِ ثَانِيَةً. ثُمَّ يَحْذِفُ تَطْبِيقًا آخَرَ. هُوَ يُنَظِّفُ الغُرْفَةَ. السَّرِيرُ مُرَتَّبٌ. الغُرْفَةُ نَظِيفَةٌ. هِيَ هَادِئَةٌ. قَلْبُهُ خَفِيفٌ. أَشِعَّةُ الشَّمْسِ عَلَى الأَرْضِ. يَدُهُ تَرْتَعِشُ قَلِيلًا، لَكِنَّهُ يُكْمِلُ.</p>
+        <p class="en">After the prayer the sun rises. The sun is in the sky. The light enters the room. Ayyub reads the morning adhkar. He opens the phone. He deletes the apps. He deletes the numbers. His hand is heavy, and the decision is hard. He looks at the screen a second time. Then he deletes another app. He cleans the room. The bed is tidy. The room is clean. It is quiet. His heart is light. The sun's rays are on the floor. His hand trembles a little, but he finishes.</p>
+      </div>
+    </article>
+
+    <article class="story" id="b-dhuhr" data-sky="dhuhr" aria-labelledby="b-dhuhr-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">06</p>
+          <h3 class="sec-title" id="b-dhuhr-t" lang="ar" dir="rtl">الظُّهْرُ</h3>
+          <p class="sec-sub">Dhuhr</p>
+        </div>
+        <p lang="ar" dir="rtl">الشَّمْسُ فَوْقَ الشَّارِعِ. أَيُّوبُ يَذْهَبُ إِلَى المَسْجِدِ. هُوَ يَمْشِي وَحْدَهُ. المَسْجِدُ كَبِيرٌ. النَّاسُ فِي المَسْجِدِ. هُوَ يَخْجَلُ. هُوَ يَقِفُ فِي الصَّفِّ. هُوَ يَنْظُرُ إِلَى الأَرْضِ. رَجُلٌ يَنْظُرُ إِلَيْهِ. الرَّجُلُ لَا يَعْرِفُهُ. هُوَ يَبْتَسِمُ. أَيُّوبُ يَقُولُ: «أَنَا مِنْهُمْ.» ثُمَّ يَقُولُ: «أَنَا هَرَبْتُ كَثِيرًا، وَالآنَ أَنَا هُنَا.» بَعْدَ الصَّلَاةِ يَجْلِسُ فِي المُصَلَّى قَلِيلًا. لَا يَتَكَلَّمُ مَعَ أَحَدٍ، لَكِنَّهُ لَا يَخْجَلُ. بَابُ المَسْجِدِ مَفْتُوحٌ، وَالنَّاسُ يَدْخُلُونَ وَيَخْرُجُونَ.</p>
+        <p class="en">The sun is above the street. Ayyub goes to the masjid. He walks alone. The masjid is big. The people are in the masjid. He feels ashamed. He stands in the row. He looks at the ground. A man looks at him. The man does not know him. He smiles. Ayyub says: "I am one of them." Then he says: "I ran away a lot, and now I am here." After the prayer he sits in the prayer area a little. He does not speak with anyone, but he is not ashamed. The door of the masjid is open, and the people enter and leave.</p>
+      </div>
+    </article>
+
+    <article class="story" id="b-test" data-sky="test" aria-labelledby="b-test-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">07</p>
+          <h3 class="sec-title" id="b-test-t" lang="ar" dir="rtl">الاِخْتِبَارُ</h3>
+          <p class="sec-sub">The Test</p>
+        </div>
+        <p lang="ar" dir="rtl">بَعْدَ الظُّهْرِ أَيُّوبُ جَالِسٌ فِي الغُرْفَةِ. الهَاتِفُ عَلَى الطَّاوِلَةِ. الهَاتِفُ يَرِنُّ. هَذَا صَدِيقٌ قَدِيمٌ. هُوَ يَكْتُبُ: «أَيْنَ أَنْتَ؟ أَنَا أَنْتَظِرُكَ اللَّيْلَةَ.» ثُمَّ يَكْتُبُ: «أَنَا اشْتَقْتُ إِلَيْكَ.» أَيُّوبُ يَنْظُرُ إِلَى الرِّسَالَةِ. قَلْبُهُ يَدُقُّ. يَدُهُ عَلَى الهَاتِفِ. نَفْسُهُ تَقُولُ: «مَرَّةً وَاحِدَةً.» وَتَقُولُ: «أَنْتَ صَلَّيْتَ اليَوْمَ. هَذَا يَكْفِي.» هُوَ يَتَذَكَّرُ: «اللَّهُ يَرَانِي.» هُوَ يَقُولُ: «لَا.» هُوَ يَضَعُ الهَاتِفَ. الهَاتِفُ بَعِيدٌ عَنْ يَدِهِ، وَقَلْبُهُ يَهْدَأُ. نَافِذَةُ الغُرْفَةِ مَفْتُوحَةٌ. الهَوَاءُ يَدْخُلُ. أَيُّوبُ يَتَنَفَّسُ بَطِيئًا.</p>
+        <p class="en">After Dhuhr, Ayyub is sitting in the room. The phone is on the table. The phone rings. This is an old friend. He writes: "Where are you? I am waiting for you tonight." Then he writes: "I missed you." Ayyub looks at the message. His heart pounds. His hand is on the phone. His nafs says: "One time." And it says: "You prayed today. This is enough." He remembers: "Allah sees me." He says: "No." He puts down the phone. The phone is far from his hand, and his heart calms. The window of the room is open. The air enters. Ayyub breathes slowly.</p>
+      </div>
+    </article>
+
+    <article class="story" id="b-asr" data-sky="asr" aria-labelledby="b-asr-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">08</p>
+          <h3 class="sec-title" id="b-asr-t" lang="ar" dir="rtl">العَصْرُ</h3>
+          <p class="sec-sub">Asr</p>
+        </div>
+        <p lang="ar" dir="rtl">الوَقْتُ قَبْلَ المَغْرِبِ. الشَّمْسُ تَنْزِلُ فِي السَّمَاءِ. أَيُّوبُ مُتْعَبٌ. رَأْسُهُ ثَقِيلٌ. هُوَ يُصَلِّي العَصْرَ. هُوَ يَقُولُ: «أَنَا ضَعِيفٌ. أَنْتَ قَوِيٌّ. يَا رَبِّ، أَنَا أُرِيدُ الثَّبَاتَ.» ثُمَّ يَقُولُ: «أَنَا قُلْتُ لَا، وَأَنَا خَائِفٌ مِنَ اللَّيْلَةِ.» بَعْدَ الصَّلَاةِ يَجْلِسُ قَلِيلًا. يَنْظُرُ إِلَى السَّمَاءِ. اللَّيْلُ قَادِمٌ، وَهُوَ يَذْكُرُ اللهَ فِي قَلْبِهِ. نُورُ العَصْرِ أَصْفَرُ، وَهُوَ نُورٌ هَادِئٌ.</p>
+        <p class="en">The time is before Maghrib. The sun is going down in the sky. Ayyub is tired. His head is heavy. He prays Asr. He says: "I am weak. You are Strong. O my Lord, I want steadfastness." Then he says: "I said no, and I am afraid of tonight." After the prayer he sits a little. He looks at the sky. The night is coming, and he remembers Allah in his heart. The Asr light is yellow, and it is a calm light.</p>
+      </div>
+    </article>
+
+    <article class="story" id="b-maghrib" data-sky="maghrib" aria-labelledby="b-maghrib-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">09</p>
+          <h3 class="sec-title" id="b-maghrib-t" lang="ar" dir="rtl">المَغْرِبُ</h3>
+          <p class="sec-sub">Maghrib</p>
+        </div>
+        <p lang="ar" dir="rtl">الشَّمْسُ تَغِيبُ. السَّمَاءُ حَمْرَاءُ. الهَوَاءُ بَارِدٌ. أَيُّوبُ يَجْلِسُ وَحْدَهُ. هُوَ يَنْظُرُ إِلَى الشَّمْسِ. هُوَ يَقُولُ: «يَوْمِي مِثْلُ حَيَاتِي.» ثُمَّ يَقُولُ: «الشَّمْسُ طَلَعَتْ فِي الصَّبَاحِ، وَهِيَ تَغِيبُ الآنَ. أَنَا ضَيَّعْتُ كَثِيرًا مِنْ حَيَاتِي.» هُوَ يَخَافُ. هُوَ يَرْجُو اللَّهَ. السَّمَاءُ تُصْبِحُ أَحْمَرَ ثُمَّ بَنَفْسَجِيَّةً. ثُمَّ تَأْتِي الظُّلْمَةُ. بَيْنَمَا الشَّمْسُ تَغِيبُ، يَرَى أَيُّوبُ طَيْرًا يَعُودُ إِلَى عُشِّهِ.</p>
+        <p class="en">The sun is setting. The sky is red. The air is cold. Ayyub sits alone. He looks at the sun. He says: "My day is like my life." Then he says: "The sun rose in the morning, and it is setting now. I wasted a lot of my life." He fears. He hopes in Allah. The sky becomes redder, then purple. Then the darkness comes. While the sun sets, Ayyub sees a bird returning to its nest.</p>
+      </div>
+    </article>
+
+    <article class="story" id="b-isha" data-sky="isha" aria-labelledby="b-isha-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">10</p>
+          <h3 class="sec-title" id="b-isha-t" lang="ar" dir="rtl">العِشَاءُ</h3>
+          <p class="sec-sub">Isha</p>
+        </div>
+        <p lang="ar" dir="rtl">بَعْدَ المَغْرِبِ يَأْتِي اللَّيْلُ. اللَّيْلُ هَادِئٌ. الهَاتِفُ بَعِيدٌ. أَيُّوبُ يُصَلِّي العِشَاءَ. قَلْبُهُ سَاكِنٌ. هُوَ يَجِدُ السَّلَامَ. السَّلَامُ جَدِيدٌ. هُوَ يَبْتَسِمُ. ثُمَّ يَقُولُ: «أَنَا مَا وَجَدْتُ هَذَا السَّلَامَ قَبْلَ اليَوْمِ.» يَجْلِسُ بَعْدَ الصَّلَاةِ فِي الغُرْفَةِ. الغُرْفَةُ لَيْسَتْ مُظْلِمَةً كَالبَارِحَةِ. سَمَاءُ اللَّيْلِ صَافِيَةٌ، وَفِيهَا نُجُومٌ صَغِيرَةٌ. اللَّيْلُ لَيْسَ طَوِيلًا كَأَوَّلِهِ.</p>
+        <p class="en">After Maghrib the night comes. The night is quiet. The phone is far. Ayyub prays Isha. His heart is still. He finds peace. The peace is new. He smiles. Then he says: "I did not find this peace before today." He sits after the prayer in the room. The room is not dark like last night. The night sky is clear, and there are small stars in it. The night is not as long as its first part.</p>
+      </div>
+    </article>
+
+    <article class="story" id="b-muhasaba" data-sky="muhasaba" aria-labelledby="b-muhasaba-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">11</p>
+          <h3 class="sec-title" id="b-muhasaba-t" lang="ar" dir="rtl">المُحَاسَبَةُ</h3>
+          <p class="sec-sub">The Self-Accounting</p>
+        </div>
+        <p lang="ar" dir="rtl">بَعْدَ العِشَاءِ الغُرْفَةُ سَاكِنَةٌ. النُّورُ قَلِيلٌ. أَيُّوبُ يَجْلِسُ وَحْدَهُ. هُوَ يَأْخُذُ قَلَمًا. الوَرَقَةُ أَمَامَهُ. هُوَ يَكْتُبُ ذُنُوبَهُ. الذُّنُوبُ كَثِيرَةٌ. هُوَ يَكْتُبُ خُطَّتَهُ. الخُطَّةُ صَغِيرَةٌ. هُوَ يَبْكِي. هُوَ يَقُولُ: «يَا رَبِّ، أَنَا تَائِبٌ. أَنْتَ غَفُورٌ.» ثُمَّ يَقُولُ: «اللَّهُ سَتَرَنِي، وَأَنَا عَصَيْتُهُ. وَالآنَ أَنَا رَجَعْتُ إِلَيْكَ.» قَبْلَ النَّوْمِ يَضَعُ القَلَمَ عَلَى الوَرَقَةِ. هُوَ يَنَامُ. قَلْبُهُ نَظِيفٌ. حِبْرُ القَلَمِ عَلَى الوَرَقَةِ جَافٌّ الآنَ. وَقَلْبُ أَيُّوبَ لَيْسَ جَافًّا؛ فِيهِ بَلَلٌ خَفِيفٌ، بَلَلُ الدُّمُوعِ وَالتَّوْبَةِ.</p>
+        <p class="en">After Isha the room is quiet. The light is dim. Ayyub sits alone. He takes a pen. The paper is in front of him. He writes his sins. The sins are many. He writes his plan. The plan is small. He cries. He says: "O my Lord, I am repentant. You are Forgiving." Then he says: "Allah covered me, and I disobeyed Him. And now I have returned to You." Before sleep he puts the pen on the paper. He sleeps. His heart is clean. The ink of the pen on the paper is dry now. And Ayyub's heart is not dry; in it there is a light wetness, the wetness of tears and repentance.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ GRAMMAR ============ -->
+  <section class="grammar" data-sky="dhuhr" id="grammar">
+    <div class="wrap">
+      <h2>Grammar Focus</h2>
+      <h3>The iḍāfa (إِضَافَة): X of Y</h3>
+      <p>Idāfa is Arabic’s “X of Y” construction. Two nouns join. The first carries no <span lang="ar" dir="rtl">ال</span> and no tanwīn. The second is in the genitive case (جَرّ) and can carry <span lang="ar" dir="rtl">ال</span>. It appears all over your story: <span lang="ar" dir="rtl">يَوْمُ أَيُّوبَ</span> (Ayyub's day), <span lang="ar" dir="rtl">صَوْتُ المُؤَذِّنِ</span> (the mu'adhdhin's voice), <span lang="ar" dir="rtl">بَابُ المَسْجِدِ</span> (the masjid's door).</p>
+
+      <p class="muted">Examples (the second noun is in gold):</p>
+      <p class="g-ex"><span lang="ar" dir="rtl">صَوْتُ <span class="pred">المُؤَذِّنِ</span> يَمْلَأُ الشَّارِعَ.</span> <span class="gloss">— The mu'adhdhin's voice fills the street.</span></p>
+      <p class="g-ex"><span lang="ar" dir="rtl">بَابُ <span class="pred">المَسْجِدِ</span> مَفْتُوحٌ.</span> <span class="gloss">— The masjid's door is open.</span></p>
+      <p class="g-ex"><span lang="ar" dir="rtl">يَوْمُ <span class="pred">أَيُّوبَ</span> طَوِيلٌ.</span> <span class="gloss">— Ayyub's day is long. (a proper name in idāfa takes fatḥa, not kasra)</span></p>
+    </div>
+  </section>
+
+  <!-- ============ AYAH / HADITH ============ -->
+  <section class="ayah" data-sky="isha" id="ayah">
+    <div class="wrap">
+      <h2>Ayah &amp; Hadith</h2>
+
+      <h3>1. Every child of Adam errs</h3>
+      <div class="frame">
+        <p class="hadith-ar" lang="ar" dir="rtl">«كُلُّ ابْنِ آدَمَ خَطَّاءٌ، وَخَيْرُ الخَطَّائِينَ التَّوَّابُونَ»</p>
+        <p class="ref">Sunan al-Tirmidhī 2499, narrated by Anas (may Allah be pleased with him).</p>
+        <p>Every child of Adam errs. The best of those who err are those who turn back.<p>
+        p><br> 
+        <p>This is the whole of Ayyub's day. He is not told to be perfect; he is told to keep turning back.</p>
+      </div>
+
+      <h3>2. The nearness of Allah</h3>
+      <div class="frame frame--quran">
+        <p class="quran" lang="ar" dir="rtl">﴿وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ﴾</p>
+        <p class="ref">Surat al-Baqarah (2:186).</p>
+        <p class="meaning">When My servants ask you about Me — I am near. I answer the call of the caller when he calls Me. Ayyub did not have to travel to reach Allah. The prayer-rug on the floor of his room was enough. The water of the bathroom was enough.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VOCABULARY ============ -->
+  <section class="vocab" data-sky="morning" id="vocabulary">
+    <div class="wrap">
+      <h2>Vocabulary</h2>
+      <p class="muted">New words in Level 3. Search in Arabic or English — harakat are ignored when matching.</p>
+
+      <div class="vocab-tools">
+        <input type="search" id="vocab-search" placeholder="Search a word…" aria-label="Search vocabulary">
+        <select id="vocab-section" aria-label="Filter vocabulary by section">
+          <option value="">All sections</option>
+          <option value="night">The Night</option>
+          <option value="fajr">Fajr</option>
+          <option value="wudu">Wudu</option>
+          <option value="prayer">The Prayer</option>
+          <option value="morning">The Morning</option>
+          <option value="dhuhr">Dhuhr</option>
+          <option value="test">The Test</option>
+          <option value="asr">Asr</option>
+          <option value="maghrib">Maghrib</option>
+          <option value="isha">Isha</option>
+          <option value="muhasaba">The Self-Accounting</option>
+        </select>
+      </div>
+      <p class="vocab-count" id="vocab-count">41 of 41 words</p>
+
+      <table>
+        <thead>
+          <tr><th lang="ar" dir="rtl">Arabic</th><th>Transliteration</th><th>English</th><th lang="ar" dir="rtl">Example</th></tr>
+        </thead>
+        <tbody>
+          <tr data-s="night"><td lang="ar" dir="rtl">الجِيرَان</td><td class="tl">al-jiran</td><td>the neighbours</td><td lang="ar" dir="rtl" class="ex">صَوْتُ السَّاعَةِ يَأْتِي مِنْ غُرْفَةِ الجِيرَانِ.</td></tr>
+          <tr data-s="night"><td lang="ar" dir="rtl">لِأَنَّ</td><td class="tl">li'anna</td><td>because</td><td lang="ar" dir="rtl" class="ex">لِأَنَّ اللَّيْلَ طَوِيلٌ، يَظُنُّ أَيُّوبُ أَنَّ الصُّبْحَ بَعِيدٌ.</td></tr>
+          <tr data-s="night"><td lang="ar" dir="rtl">أَنَّ</td><td class="tl">anna</td><td>that</td><td lang="ar" dir="rtl" class="ex">يَظُنُّ أَنَّ الصُّبْحَ بَعِيدٌ.</td></tr>
+          <tr data-s="night"><td lang="ar" dir="rtl">يَظُنُّ</td><td class="tl">yazunn</td><td>thinks</td><td lang="ar" dir="rtl" class="ex">يَظُنُّ أَيُّوبُ أَنَّ الصُّبْحَ بَعِيدٌ.</td></tr>
+          <tr data-s="night"><td lang="ar" dir="rtl">الصُّبْح</td><td class="tl">as-subh</td><td>the morning</td><td lang="ar" dir="rtl" class="ex">الصُّبْحُ بَعِيدٌ.</td></tr>
+          <tr data-s="fajr"><td lang="ar" dir="rtl">يَمْلَأُ</td><td class="tl">yamla'</td><td>fills</td><td lang="ar" dir="rtl" class="ex">صَوْتُ المُؤَذِّنِ يَمْلَأُ الشَّارِعَ.</td></tr>
+          <tr data-s="fajr"><td lang="ar" dir="rtl">بَاب</td><td class="tl">bab</td><td>door</td><td lang="ar" dir="rtl" class="ex">بَابُ الحَمَّامِ مَفْتُوحٌ.</td></tr>
+          <tr data-s="fajr"><td lang="ar" dir="rtl">مَفْتُوح</td><td class="tl">maftuh</td><td>open</td><td lang="ar" dir="rtl" class="ex">بَابُ الحَمَّامِ مَفْتُوحٌ.</td></tr>
+          <tr data-s="wudu"><td lang="ar" dir="rtl">قَطَرَات</td><td class="tl">qatarat</td><td>drops</td><td lang="ar" dir="rtl" class="ex">قَطَرَاتُ المَاءِ تَنْزِلُ فِي الحَوْضِ.</td></tr>
+          <tr data-s="wudu"><td lang="ar" dir="rtl">الحَوْض</td><td class="tl">al-hawd</td><td>the basin</td><td lang="ar" dir="rtl" class="ex">قَطَرَاتُ المَاءِ تَنْزِلُ فِي الحَوْضِ.</td></tr>
+          <tr data-s="wudu"><td lang="ar" dir="rtl">كُلّ</td><td class="tl">kull</td><td>every</td><td lang="ar" dir="rtl" class="ex">كُلُّ قَطْرَةٍ تَحْمِلُ شَيْئًا.</td></tr>
+          <tr data-s="wudu"><td lang="ar" dir="rtl">قَطْرَة</td><td class="tl">qatra</td><td>a drop</td><td lang="ar" dir="rtl" class="ex">كُلُّ قَطْرَةٍ تَحْمِلُ شَيْئًا.</td></tr>
+          <tr data-s="wudu"><td lang="ar" dir="rtl">تَحْمِلُ</td><td class="tl">tahmil</td><td>carries</td><td lang="ar" dir="rtl" class="ex">كُلُّ قَطْرَةٍ تَحْمِلُ شَيْئًا.</td></tr>
+          <tr data-s="wudu"><td lang="ar" dir="rtl">شَيْء</td><td class="tl">shay'</td><td>thing</td><td lang="ar" dir="rtl" class="ex">تَحْمِلُ شَيْئًا مِنْ ذُنُوبِهِ.</td></tr>
+          <tr data-s="wudu"><td lang="ar" dir="rtl">كَمَا</td><td class="tl">kama</td><td>as</td><td lang="ar" dir="rtl" class="ex">كَمَا قَالَ النَّبِيُّ ﷺ.</td></tr>
+          <tr data-s="wudu"><td lang="ar" dir="rtl">قَالَ</td><td class="tl">qala</td><td>said</td><td lang="ar" dir="rtl" class="ex">كَمَا قَالَ النَّبِيُّ ﷺ.</td></tr>
+          <tr data-s="wudu"><td lang="ar" dir="rtl">النَّبِيّ</td><td class="tl">an-nabiyy</td><td>the Prophet</td><td lang="ar" dir="rtl" class="ex">كَمَا قَالَ النَّبِيُّ ﷺ.</td></tr>
+          <tr data-s="prayer"><td lang="ar" dir="rtl">سَجَّادَة</td><td class="tl">sajjada</td><td>prayer-rug</td><td lang="ar" dir="rtl" class="ex">سَجَّادَتُهُ تَحْتَهُ.</td></tr>
+          <tr data-s="prayer"><td lang="ar" dir="rtl">تَحْتَ</td><td class="tl">tahta</td><td>under</td><td lang="ar" dir="rtl" class="ex">سَجَّادَتُهُ تَحْتَهُ.</td></tr>
+          <tr data-s="prayer"><td lang="ar" dir="rtl">رُكْبَتَان</td><td class="tl">rukbatan</td><td>two knees (dual)</td><td lang="ar" dir="rtl" class="ex">يَدَاهُ عَلَى رُكْبَتَيْهِ.</td></tr>
+          <tr data-s="morning"><td lang="ar" dir="rtl">أَشِعَّة</td><td class="tl">ashi''a</td><td>rays</td><td lang="ar" dir="rtl" class="ex">أَشِعَّةُ الشَّمْسِ عَلَى الأَرْضِ.</td></tr>
+          <tr data-s="morning"><td lang="ar" dir="rtl">تَرْتَعِشُ</td><td class="tl">tarta'ish</td><td>trembles</td><td lang="ar" dir="rtl" class="ex">يَدُهُ تَرْتَعِشُ قَلِيلًا.</td></tr>
+          <tr data-s="morning"><td lang="ar" dir="rtl">لَكِنَّ</td><td class="tl">lakinna</td><td>but</td><td lang="ar" dir="rtl" class="ex">لَكِنَّهُ يُكْمِلُ.</td></tr>
+          <tr data-s="morning"><td lang="ar" dir="rtl">يُكْمِلُ</td><td class="tl">yukmil</td><td>finishes</td><td lang="ar" dir="rtl" class="ex">لَكِنَّهُ يُكْمِلُ.</td></tr>
+          <tr data-s="dhuhr"><td lang="ar" dir="rtl">يَدْخُلُونَ</td><td class="tl">yadkhulun</td><td>they enter</td><td lang="ar" dir="rtl" class="ex">النَّاسُ يَدْخُلُونَ وَيَخْرُجُونَ.</td></tr>
+          <tr data-s="dhuhr"><td lang="ar" dir="rtl">يَخْرُجُونَ</td><td class="tl">yakhrujun</td><td>they leave</td><td lang="ar" dir="rtl" class="ex">النَّاسُ يَدْخُلُونَ وَيَخْرُجُونَ.</td></tr>
+          <tr data-s="test"><td lang="ar" dir="rtl">نَافِذَة</td><td class="tl">nafidha</td><td>window</td><td lang="ar" dir="rtl" class="ex">نَافِذَةُ الغُرْفَةِ مَفْتُوحَةٌ.</td></tr>
+          <tr data-s="test"><td lang="ar" dir="rtl">يَتَنَفَّسُ</td><td class="tl">yatanaffas</td><td>breathes</td><td lang="ar" dir="rtl" class="ex">أَيُّوبُ يَتَنَفَّسُ بَطِيئًا.</td></tr>
+          <tr data-s="test"><td lang="ar" dir="rtl">بَطِيء</td><td class="tl">bati'</td><td>slow</td><td lang="ar" dir="rtl" class="ex">يَتَنَفَّسُ بَطِيئًا.</td></tr>
+          <tr data-s="asr"><td lang="ar" dir="rtl">أَصْفَر</td><td class="tl">asfar</td><td>yellow</td><td lang="ar" dir="rtl" class="ex">نُورُ العَصْرِ أَصْفَرُ.</td></tr>
+          <tr data-s="maghrib"><td lang="ar" dir="rtl">بَيْنَمَا</td><td class="tl">baynama</td><td>while</td><td lang="ar" dir="rtl" class="ex">بَيْنَمَا الشَّمْسُ تَغِيبُ، يَرَى أَيُّوبُ طَيْرًا.</td></tr>
+          <tr data-s="maghrib"><td lang="ar" dir="rtl">طَيْر</td><td class="tl">tayr</td><td>bird</td><td lang="ar" dir="rtl" class="ex">يَرَى أَيُّوبُ طَيْرًا.</td></tr>
+          <tr data-s="maghrib"><td lang="ar" dir="rtl">يَعُودُ</td><td class="tl">ya'ud</td><td>returns</td><td lang="ar" dir="rtl" class="ex">طَيْرًا يَعُودُ إِلَى عُشِّهِ.</td></tr>
+          <tr data-s="maghrib"><td lang="ar" dir="rtl">عُشّ</td><td class="tl">'ush</td><td>nest</td><td lang="ar" dir="rtl" class="ex">يَعُودُ إِلَى عُشِّهِ.</td></tr>
+          <tr data-s="isha"><td lang="ar" dir="rtl">صَافِيَة</td><td class="tl">safiya</td><td>clear (f.)</td><td lang="ar" dir="rtl" class="ex">سَمَاءُ اللَّيْلِ صَافِيَةٌ.</td></tr>
+          <tr data-s="isha"><td lang="ar" dir="rtl">نُجُوم</td><td class="tl">nujum</td><td>stars</td><td lang="ar" dir="rtl" class="ex">فِيهَا نُجُومٌ صَغِيرَةٌ.</td></tr>
+          <tr data-s="isha"><td lang="ar" dir="rtl">لَيْسَ</td><td class="tl">laysa</td><td>is not</td><td lang="ar" dir="rtl" class="ex">اللَّيْلُ لَيْسَ طَوِيلًا كَأَوَّلِهِ.</td></tr>
+          <tr data-s="muhasaba"><td lang="ar" dir="rtl">حِبْر</td><td class="tl">hibr</td><td>ink</td><td lang="ar" dir="rtl" class="ex">حِبْرُ القَلَمِ عَلَى الوَرَقَةِ جَافٌّ.</td></tr>
+          <tr data-s="muhasaba"><td lang="ar" dir="rtl">جَافّ</td><td class="tl">jaff</td><td>dry</td><td lang="ar" dir="rtl" class="ex">حِبْرُ القَلَمِ جَافٌّ الآنَ.</td></tr>
+          <tr data-s="muhasaba"><td lang="ar" dir="rtl">بَلَل</td><td class="tl">balal</td><td>wetness</td><td lang="ar" dir="rtl" class="ex">فِيهِ بَلَلٌ خَفِيفٌ.</td></tr>
+          <tr data-s="muhasaba"><td lang="ar" dir="rtl">التَّوْبَة</td><td class="tl">at-tawba</td><td>repentance</td><td lang="ar" dir="rtl" class="ex">بَلَلُ الدُّمُوعِ وَالتَّوْبَةِ.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ CLOSING ============ -->
+  <section class="closing" data-sky="night">
+    <div class="wrap">
+      <p class="label">Level 4 coming next, in sha’ Allah.</p>
+      <p><a class="btn btn--gold" href="/">Back to the cover</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot" data-sky="night">
+  <div class="wrap">
+    <p>Yawm Wahid · Level 3</p>
+    <p class="muted">No tracking, no analytics, no cookies.</p>
+  </div>
+</footer>
+
+<script src="/assets/js/glosses-level-1.js" defer></script>
+<script src="/assets/js/glosses-level-2.js" defer></script>
+<script src="/assets/js/glosses-level-3.js" defer></script>
+<script src="/assets/js/audio-level-3.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

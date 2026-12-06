@@ -441,8 +441,9 @@
 
   /* ---------- 13. Audio player ---------- */
 (function () {
-  var cfg = window.YW_AUDIO_LEVEL1;
-  if (!cfg || !cfg.files) return;
+  var _m = location.pathname.match(/\/level-(\d+)\//);
+  var _levelNum = _m ? _m[1] : '1';
+  var cfg = window['YW_AUDIO_LEVEL' + _levelNum];if (!cfg || !cfg.files) return;
 
   var AUDIO = cfg.files, ORDER = cfg.order, FULL = cfg.full;
   var ICON_PLAY  = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
